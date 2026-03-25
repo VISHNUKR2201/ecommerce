@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Stackly Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="customerdashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body class="customer-body">
+    <div class="mobile-overlay"></div>
+
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="left-sidebar customer-sidebar">
+            <div class="sidebar-top">
+                <img src="assets/logo black (1).webp" alt="Stackly Logo" class="main-logo">
+                <div class="close-sidebar"><i class="fas fa-times"></i></div>
+            </div>
+
+            <nav class="side-nav">
+                <div class="sidebar-label">ACCOUNT</div>
+                <ul>
+                    <li class="nav-item active" data-target="dashboard-section"><a href="javascript:void(0)"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li class="nav-item" data-target="shopping-section"><a href="javascript:void(0)"><i class="fas fa-shopping-bag"></i> Continue Shopping</a></li>
+                    <li class="nav-item" data-target="orders-section"><a href="javascript:void(0)"><i class="fas fa-box"></i> My Orders</a></li>
+                    <li class="nav-item" data-target="wishlist-section"><a href="javascript:void(0)"><i class="fas fa-heart"></i> Wishlist</a></li>
+                </ul>
+
+                <div class="sidebar-label">SETTINGS</div>
+                <ul>
+                    <li class="nav-item" data-target="profile-section"><a href="javascript:void(0)"><i class="fas fa-user-circle"></i> Profile</a></li>
+                    <li class="nav-item" data-target="addresses-section"><a href="javascript:void(0)"><i class="fas fa-map-marker-alt"></i> Addresses</a></li>
+                    <li class="nav-item" data-target="payments-section"><a href="javascript:void(0)"><i class="fas fa-credit-card"></i> Payments</a></li>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Back to Home</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">GU</div>
+                <div class="profile-info">
+                    <span class="p-name">Stackly Member</span>
+                    <span class="p-role">Premium Tier</span>
+                </div>
+                <a href="login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area dashboard-area">
+            <!-- Header -->
+            <header class="customer-header">
+                <div class="h-left">
+                    <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+                    <div class="welcome-text">
+                        <h1 id="section-title">Hello, Explorer! 👋</h1>
+                        <p id="section-subtitle" class="subtext">Track your style journey and exclusive drops.</p>
+                    </div>
+                </div>
+                <div class="h-right">
+                    <a href="404.html" class="icon-btn">
+                        <div class="notification-bell">
+                            <i class="far fa-bell"></i>
+                            <span class="dot"></span>
+                        </div>
+                    </a>
+                    <a href="404.html" class="icon-btn">
+                        <div class="notification-bell">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview Section -->
+            <div id="dashboard-section" class="dashboard-section active">
+                <!-- Stats Grid -->
+                <div class="customer-stats">
+                    <div class="c-stat-card reveal-up">
+                        <i class="fas fa-gem"></i>
+                        <span class="c-stat-label">Reward Points</span>
+                        <h2 class="c-stat-value">1,240</h2>
+                    </div>
+                    <div class="c-stat-card reveal-up" style="animation-delay: 0.1s;">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span class="c-stat-label">Active Orders</span>
+                        <h2 class="c-stat-value">2</h2>
+                    </div>
+                    <div class="c-stat-card reveal-up" style="animation-delay: 0.2s;">
+                        <i class="fas fa-heart"></i>
+                        <span class="c-stat-label">Wishlist Items</span>
+                        <h2 class="c-stat-value">12</h2>
+                    </div>
+                    <div class="c-stat-card reveal-up" style="animation-delay: 0.3s;">
+                        <i class="fas fa-wallet"></i>
+                        <span class="c-stat-label">Total Spent</span>
+                        <h2 class="c-stat-value">$845.00</h2>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="customer-main-grid">
+                    <!-- Left: Recent Orders -->
+                    <div class="card-box reveal-up" style="animation-delay: 0.4s;">
+                        <div class="card-header">
+                            <h3>My Recent Orders</h3>
+                            <a href="404.html" class="view-all-link">View History</a>
+                        </div>
+                        <div class="order-table-wrap">
+                            <table class="order-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#STK-2091</td>
+                                        <td>March 15, 2026</td>
+                                        <td>$120.00</td>
+                                        <td><span class="status-pill delivered">Delivered</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#STK-2095</td>
+                                        <td>March 18, 2026</td>
+                                        <td>$45.00</td>
+                                        <td><span class="status-pill shipped">Shipped</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#STK-2102</td>
+                                        <td>Today</td>
+                                        <td>$85.00</td>
+                                        <td><span class="status-pill processing">Processing</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Wishlist Preview -->
+                    <div class="wishlist-side">
+                        <div class="card-box reveal-up" style="animation-delay: 0.5s;">
+                            <div class="card-header">
+                                <h3>Wishlist Preview</h3>
+                                <a href="404.html" class="view-all-link">Full List</a>
+                            </div>
+                            <div class="wishlist-grid">
+                                <div class="wishlist-item">
+                                    <img src="assets/product_1.webp" alt="Tote">
+                                    <div class="wi-info">
+                                        <h4>Urban Tote Bag</h4>
+                                        <span class="price">$45.00</span>
+                                    </div>
+                                </div>
+                                <div class="wishlist-item">
+                                    <img src="assets/one-black-sneaker-shoe-isolated-white.webp" alt="Shoe">
+                                    <div class="wi-info">
+                                        <h4>Midnight Runner</h4>
+                                        <span class="price">$110.00</span>
+                                    </div>
+                                </div>
+                                <div class="wishlist-item">
+                                    <img src="assets/shoe_asics.webp" alt="Shoe">
+                                    <div class="wi-info">
+                                        <h4>Neon Sprint </h4>
+                                        <span class="price">$95.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Points Card -->
+                        <div class="card-box reveal-up" style="animation-delay: 0.6s;">
+                            <div class="card-header">
+                                <h3>Spending Analytics</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="spendingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shopping Section -->
+            <div id="shopping-section" class="dashboard-section">
+                <!-- New Continue Shopping Section content moved here -->
+                <section class="continue-shopping-section">
+                    <div class="cs-header">
+                        <div class="cs-title">
+                            <h2>Continue Your Style Journey</h2>
+                            <p>Curated picks based on your recent activity and premium taste.</p>
+                        </div>
+                        <a href="404.html" class="cs-view-all">Explore Entire Collection <i class="fas fa-chevron-right"></i></a>
+                    </div>
+
+                    <div class="cs-grid">
+                        <!-- Product 1 -->
+                        <div class="cs-card">
+                            <div class="cs-img-box">
+                                <span class="cs-tag">BEST SELLER</span>
+                                <img src="assets/product_1.webp" alt="Urban Tote">
+                                <button class="cs-add-btn btn-add-cart" data-id="1" data-title="Urban Tote Bag" data-price="45.00" data-img="assets/product_1.webp">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="cs-info">
+                                <span class="cs-cat">Accessories</span>
+                                <h4>Urban Tote Bag</h4>
+                                <div class="cs-meta">
+                                    <span class="cs-price">$45.00</span>
+                                    <div class="cs-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="cs-card">
+                            <div class="cs-img-box">
+                                <span class="cs-tag">NEW DROP</span>
+                                <img src="assets/shoe_asics.webp" alt="Neon Sprint">
+                                <button class="cs-add-btn btn-add-cart" data-id="19" data-title="Neon Sprint" data-price="95.00" data-img="assets/shoe_asics.webp">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="cs-info">
+                                <span class="cs-cat">Footwear</span>
+                                <h4>Neon Sprint</h4>
+                                <div class="cs-meta">
+                                    <span class="cs-price">$95.00</span>
+                                    <div class="cs-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="cs-card">
+                            <div class="cs-img-box">
+                                <span class="cs-tag">EXCLUSIVE</span>
+                                <img src="assets/one-black-sneaker-shoe-isolated-white.webp" alt="Midnight Runner">
+                                <button class="cs-add-btn btn-add-cart" data-id="18" data-title="Midnight Runner" data-price="110.00" data-img="assets/one-black-sneaker-shoe-isolated-white.webp">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="cs-info">
+                                <span class="cs-cat">Footwear</span>
+                                <h4>Midnight Runner</h4>
+                                <div class="cs-meta">
+                                    <span class="cs-price">$110.00</span>
+                                    <div class="cs-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="dashboard-section">
+                <div class="orders-list">
+                    <!-- Order 1 -->
+                    <div class="order-card reveal-up">
+                        <div class="oc-header">
+                            <div class="oc-id">
+                                <span class="label">ORDER ID</span>
+                                <h3>#STK-2091</h3>
+                            </div>
+                            <span class="status-badge delivered">Delivered</span>
+                        </div>
+                        <div class="oc-body">
+                            <div class="oc-products">
+                                <img src="assets/product_1.webp" alt="Tote" title="Urban Tote Bag">
+                                <img src="assets/sunglass-1.webp" alt="Glass" title="Aura Shield">
+                                <div class="more-items">+1</div>
+                            </div>
+                            <div class="oc-info">
+                                <div class="info-item">
+                                    <span class="label">DATE</span>
+                                    <span>March 15, 2026</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">TOTAL</span>
+                                    <span class="price">$225.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="oc-footer">
+                            <a href="404.html" class="oc-btn secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Track Order</a>
+                            <a href="404.html" class="oc-btn primary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">View Invoice</a>
+                        </div>
+                    </div>
+
+                    <!-- Order 2 -->
+                    <div class="order-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="oc-header">
+                            <div class="oc-id">
+                                <span class="label">ORDER ID</span>
+                                <h3>#STK-2095</h3>
+                            </div>
+                            <span class="status-badge shipped">Shipped</span>
+                        </div>
+                        <div class="oc-body">
+                            <div class="oc-products">
+                                <img src="assets/shoe_asics.webp" alt="Shoe" title="Neon Sprint">
+                            </div>
+                            <div class="oc-info">
+                                <div class="info-item">
+                                    <span class="label">DATE</span>
+                                    <span>March 18, 2026</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">TOTAL</span>
+                                    <span class="price">$95.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="oc-footer">
+                            <a href="404.html" class="oc-btn secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Track Order</a>
+                            <a href="404.html" class="oc-btn primary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">View Invoice</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Wishlist Section -->
+            <div id="wishlist-section" class="dashboard-section">
+                <div class="wishlist-grid">
+                    <!-- Wishlist Item 1 -->
+                    <div class="cs-card reveal-up">
+                        <div class="cs-img-box">
+                            <button class="wishlist-remove"><i class="fas fa-times"></i></button>
+                            <img src="assets/product_1.webp" alt="Urban Tote">
+                        </div>
+                        <div class="cs-info">
+                            <span class="cs-cat">Accessories</span>
+                            <h4>Urban Tote Bag</h4>
+                            <div class="cs-meta">
+                                <span class="cs-price">$45.00</span>
+                                <a href="404.html" class="move-to-cart-btn" style="text-decoration: none;">
+                                    <i class="fas fa-shopping-cart"></i> Move to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Item 2 -->
+                    <div class="cs-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="cs-img-box">
+                            <button class="wishlist-remove"><i class="fas fa-times"></i></button>
+                            <img src="assets/shoe_asics.webp" alt="Neon Sprint">
+                        </div>
+                        <div class="cs-info">
+                            <span class="cs-cat">Footwear</span>
+                            <h4>Neon Sprint</h4>
+                            <div class="cs-meta">
+                                <span class="cs-price">$95.00</span>
+                                <a href="404.html" class="move-to-cart-btn" style="text-decoration: none;">
+                                    <i class="fas fa-shopping-cart"></i> Move to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Item 3 -->
+                    <div class="cs-card reveal-up" style="animation-delay: 0.2s;">
+                        <div class="cs-img-box">
+                            <button class="wishlist-remove"><i class="fas fa-times"></i></button>
+                            <img src="assets/one-black-sneaker-shoe-isolated-white.webp" alt="Midnight Runner">
+                        </div>
+                        <div class="cs-info">
+                            <span class="cs-cat">Footwear</span>
+                            <h4>Midnight Runner</h4>
+                            <div class="cs-meta">
+                                <span class="cs-price">$110.00</span>
+                                <a href="404.html" class="move-to-cart-btn" style="text-decoration: none;">
+                                    <i class="fas fa-shopping-cart"></i> Move to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="dashboard-section">
+                <div class="card-box">
+                    <div class="profile-settings-grid">
+                        <div class="ps-left">
+                            <div class="ps-avatar-wrap">
+                                <div class="ps-avatar">GU</div>
+                                <button class="ps-upload-btn"><i class="fas fa-camera"></i></button>
+                            </div>
+                            <div class="ps-status">
+                                <span class="label">ACCOUNT STATUS</span>
+                                <span class="status-badge delivered">Verified Premium</span>
+                            </div>
+                        </div>
+                        <div class="ps-right">
+                            <form class="settings-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" id="customer-first-name" placeholder="First Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" id="customer-last-name" placeholder="Last Name">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="customer-email" placeholder="Email Address">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" id="customer-phone" placeholder="Phone Number">
+                                </div>
+                                <button type="button" class="oc-btn primary btn-save-customer-profile">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Addresses Section -->
+            <div id="addresses-section" class="dashboard-section">
+                <div class="address-grid">
+                    <!-- Home Address -->
+                    <div class="address-card reveal-up">
+                        <div class="ac-header">
+                            <div class="ac-tag"><i class="fas fa-home"></i> HOME</div>
+                            <div class="ac-actions">
+                                <a href="404.html"><i class="fas fa-edit"></i></a>
+                                <a href="404.html"><i class="fas fa-trash-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="ac-content">
+                            <h3>Stackly Home</h3>
+                            <p>123 Luxury Lane, Fashion District<br>New York, NY 10001</p>
+                            <span class="phone">+1 (555) 999-8888</span>
+                        </div>
+                        <div class="ac-footer">
+                            <span class="default-badge">DEFAULT ADDRESS</span>
+                        </div>
+                    </div>
+
+                    <!-- Work Address -->
+                    <div class="address-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="ac-header">
+                            <div class="ac-tag"><i class="fas fa-briefcase"></i> WORK</div>
+                            <div class="ac-actions">
+                                <a href="404.html"><i class="fas fa-edit"></i></a>
+                                <a href="404.html"><i class="fas fa-trash-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="ac-content">
+                            <h3>Nexus Office</h3>
+                            <p>456 Innovation Blvd, Tech Plaza<br>San Francisco, CA 94105</p>
+                            <span class="phone">+1 (555) 777-6666</span>
+                        </div>
+                    </div>
+
+                    <!-- Add New Address Slot -->
+                    <a href="404.html" class="address-card add-new reveal-up" style="animation-delay: 0.2s; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-color);">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add New Address</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="payments-section" class="dashboard-section">
+                <div class="payments-list">
+                    <!-- Card 1 -->
+                    <div class="payment-card reveal-up">
+                        <div class="pc-brand">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="pc-info">
+                            <div class="pc-top">
+                                <h3>Visa Platinum</h3>
+                                <span class="default-badge">DEFAULT</span>
+                            </div>
+                            <span class="pc-number">**** **** **** 4242</span>
+                            <span class="pc-expiry">Expires 12/28</span>
+                        </div>
+                        <a href="404.html" class="pc-remove" style="text-decoration: none;"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="payment-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="pc-brand" style="color: #eb001b;">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                        <div class="pc-info">
+                            <div class="pc-top">
+                                <h3>Mastercard Gold</h3>
+                            </div>
+                            <span class="pc-number">**** **** **** 8888</span>
+                            <span class="pc-expiry">Expires 05/27</span>
+                        </div>
+                        <a href="404.html" class="pc-remove" style="text-decoration: none;"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+
+                    <a href="404.html" class="oc-btn secondary" style="width: fit-content; margin-top: 1rem; text-decoration: none; display: flex; align-items: center; justify-content: center;"><i class="fas fa-plus"></i> Add Payment Method</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation Logic
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.dashboard-section');
+            const sectionTitle = document.getElementById('section-title');
+            const sectionSubtitle = document.getElementById('section-subtitle');
+            const leftSidebar = document.querySelector('.left-sidebar');
+            const mobileOverlay = document.querySelector('.mobile-overlay');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const target = item.getAttribute('data-target');
+                    if (!target) return;
+
+                    // Update Active Link
+                    navItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    // Switch Section with Animation
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === target) {
+                            section.classList.add('active');
+                            
+                            // Update header content based on section
+                            const titleMap = {
+                                'dashboard-section': { title: 'Hello, Explorer! 👋', subtitle: "Track your style journey and exclusive drops." },
+                                'shopping-section': { title: 'Explore Shop. ✨', subtitle: 'Discover our latest premium arrivals.' },
+                                'orders-section': { title: 'My Orders. 📦', subtitle: 'History of your style investments.' },
+                                'wishlist-section': { title: 'Wishlist. ❤️', subtitle: 'Your curated collection of future classics.' },
+                                'profile-section': { title: 'Profile Settings. 👤', subtitle: 'Manage your personal information and security.' },
+                                'addresses-section': { title: 'Address Book. 📍', subtitle: 'Manage your shipping and billing locations.' },
+                                'payments-section': { title: 'Payment Methods. 💳', subtitle: 'Securely manage your saved cards and accounts.' }
+                            };
+
+                            if (titleMap[target]) {
+                                sectionTitle.innerHTML = titleMap[target].title;
+                                sectionSubtitle.innerHTML = titleMap[target].subtitle;
+                            }
+
+                            // Entry GSAP
+                            gsap.from(section.querySelectorAll('.reveal-up, .card-box, .c-stat-card, .cs-card'), {
+                                y: 30,
+                                opacity: 0,
+                                duration: 0.8,
+                                stagger: 0.1,
+                                ease: "power2.out",
+                                clearProps: "all"
+                            });
+                        }
+                    });
+
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 1100 && leftSidebar) {
+                        leftSidebar.classList.remove('active');
+                        if(mobileOverlay) mobileOverlay.style.display = 'none';
+                    }
+                });
+            });
+
+            // Initial Dashboard Animations
+            gsap.from('.c-stat-card', {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power2.out"
+            });
+
+            gsap.from('.card-box', {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                delay: 0.4,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            // Spending Chart
+            const ctx = document.getElementById('spendingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar'],
+                    datasets: [{
+                        label: 'Spend',
+                        data: [150, 280, 415],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 8,
+                        maxBarThickness: 32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: {
+                        padding: {
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            bottom: 0
+                        }
+                    },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Customer Profile Validation
+            const saveCustomerProfileBtn = document.querySelector('.btn-save-customer-profile');
+            if (saveCustomerProfileBtn) {
+                saveCustomerProfileBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const firstName = document.getElementById('customer-first-name').value.trim();
+                    const lastName = document.getElementById('customer-last-name').value.trim();
+                    const email = document.getElementById('customer-email').value.trim();
+                    const phone = document.getElementById('customer-phone').value.trim();
+
+                    if (!firstName || !lastName || !email || !phone) {
+                        alert('please fill the all fields');
+                        return;
+                    }
+
+                    if (!email.toLowerCase().endsWith('@gmail.com') || !/^\d+$/.test(phone)) {
+                        alert('please enter valid details');
+                        return;
+                    }
+
+                    window.location.href = '404.html';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

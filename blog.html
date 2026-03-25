@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Style Blog | Stackly 👋</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="blog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="loading">
+    <!-- Loader Page -->
+    <div id="loader-overlay" class="loader-overlay">
+        <div class="truckWrapper">
+            <div class="truckBody">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 198 93" class="trucksvg">
+                    <path stroke-width="3" stroke="#282828" fill="#F83D3D"
+                        d="M135 22.5H177.264C178.295 22.5 179.22 23.133 179.594 24.0939L192.33 56.8443C192.442 57.1332 192.5 57.4404 192.5 57.7504V89C192.5 90.3807 191.381 91.5 190 91.5H135C133.619 91.5 132.5 90.3807 132.5 89V25C132.5 23.6193 133.619 22.5 135 22.5Z">
+                    </path>
+                    <path stroke-width="3" stroke="#282828" fill="#7D7C7C"
+                        d="M146 33.5H181.741C182.779 33.5 183.709 34.1415 184.078 35.112L190.538 52.112C191.16 53.748 189.951 55.5 188.201 55.5H146C144.619 55.5 143.5 54.3807 143.5 53V36C143.5 34.6193 144.619 33.5 146 33.5Z">
+                    </path>
+                    <path stroke-width="2" stroke="#282828" fill="#282828"
+                        d="M150 65C150 65.39 149.763 65.8656 149.127 66.2893C148.499 66.7083 147.573 67 146.5 67C145.427 67 144.501 66.7083 143.873 66.2893C143.237 65.8656 143 65.39 143 65C143 64.61 143.237 64.1344 143.873 63.7107C144.501 63.2917 145.427 63 146.5 63C147.573 63 148.499 63.2917 149.127 63.7107C149.763 64.1344 150 64.61 150 65Z">
+                    </path>
+                    <rect stroke-width="2" stroke="#282828" fill="#FFFCAB" rx="1" height="7" width="5" y="63" x="187">
+                    </rect>
+                    <rect stroke-width="2" stroke="#282828" fill="#282828" rx="1" height="11" width="4" y="81" x="193">
+                    </rect>
+                    <rect stroke-width="3" stroke="#282828" fill="#DFDFDF" rx="2.5" height="90" width="121" y="1.5"
+                        x="6.5"></rect>
+                    <rect stroke-width="2" stroke="#282828" fill="#DFDFDF" rx="2" height="4" width="6" y="84" x="1">
+                    </rect>
+                </svg>
+            </div>
+            <div class="truckTires">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+                    <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+                    <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+                    <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+                    <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+                </svg>
+            </div>
+            <div class="road"></div>
+            <svg xml:space="preserve" viewBox="0 0 453.459 453.459" xmlns:xlink="http://www.w3.org/1999/xlink"
+                xmlns="http://www.w3.org/2000/svg" id="Capa_1" version="1.1" fill="#000000" class="lampPost">
+                <path d="M252.882,0c-37.781,0-68.686,29.953-70.245,67.358h-6.917v8.954c-26.109,2.163-45.463,10.011-45.463,19.366h9.993
+        c-1.65,5.146-2.507,10.54-2.507,16.017c0,28.956,23.558,52.514,52.514,52.514c28.956,0,52.514-23.558,52.514-52.514
+        c0-5.478-0.856-10.872-2.506-16.017h9.992c0-9.354-19.352-17.204-45.463-19.366v-8.954h-6.149C200.189,38.779,223.924,16,252.882,16
+        c29.952,0,54.32,24.368,54.32,54.32c0,28.774-11.078,37.009-25.105,47.437c-17.444,12.968-37.216,27.667-37.216,78.884v113.914
+        h-0.797c-5.068,0-9.174,4.108-9.174,9.177c0,2.844,1.293,5.383,3.321,7.066c-3.432,27.933-26.851,95.744-8.226,115.459v11.202h45.75
+        v-11.202c18.625-19.715-4.794-87.527-8.227-115.459c2.029-1.683,3.322-4.223,3.322-7.066c0-5.068-4.107-9.177-9.176-9.177h-0.795
+        v-117.28c0-43.174,14.942-54.283,30.762-66.043c14.793-10.997,31.559-23.461,31.559-60.277C323.202,31.545,291.656,0,252.882,0z
+        M232.77,111.694c0,23.442-19.071,42.514-42.514,42.514c-23.442,0-42.514-19.072-42.514-42.514c0-5.531,1.078-10.957,3.141-16.017
+        h78.747C231.693,100.736,232.77,106.162,232.77,111.694z"></path>
+            </svg>
+        </div>
+        <p class="loader-text">STACKLYMAX FREE DELIVERY..</p>
+    </div>
+    <div class="mobile-overlay"></div>
+
+    <div class="main-layout">
+        <!-- Sidebar (Left) - Reused from service.html -->
+        <aside class="left-sidebar">
+            <div class="sidebar-top">
+                <img src="assets/logo black (1).webp" alt="Stackly Logo" class="main-logo">
+                <div class="close-sidebar"><i class="fas fa-times"></i></div>
+            </div>
+
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="service.html"><i class="fas fa-concierge-bell"></i> Service</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li class="active"><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="login-link"><i class="fas fa-sign-out-alt"></i> Login</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+                    <div class="welcome-text">
+                        <h1 class="logo">The Journal 👋</h1>
+                        <p class="subtext">Curating Urban Culture</p>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <a href="404.html" class="icon-btn search-trigger"><i class="fas fa-search"></i></a>
+                    <div class="icon-btn cart-trigger nav-cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="nav-cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- 1. Hero Section -->
+            <section class="blog-hero">
+                <div class="hero-bg">
+                    <img src="assets/aura-1.webp" alt="Urban Aesthetic" class="parallax-img">
+                </div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content-wrap">
+                    <div class="hero-text reveal-up">
+                        <span class="category-tag">CULTURE</span>
+                        <h1>Where Streetwear <br><span>Meets Soul.</span></h1>
+                        <p>Dive into the narratives of urban explorers and the gear that defines their journey.</p>
+                        <a href="#featured" class="scroll-down-btn"><i class="fas fa-chevron-down"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Featured Articles -->
+            <section class="section-padding featured-articles" id="featured">
+                <div class="container lines-container">
+                    <div class="section-header reveal-up">
+                        <span class="line"></span>
+                        <h2>The Big Stories</h2>
+                        <span class="line"></span>
+                    </div>
+                    <div class="articles-grid">
+                        <article class="featured-card reveal-up">
+                            <div class="card-img">
+                                <img src="assets/mens-1.webp" alt="Style Guide">
+                                <span class="card-date">Mar 2026</span>
+                            </div>
+                            <div class="card-body">
+                                <h3>The Art of Layering: Urban Edition</h3>
+                                <p>Mastering the transition between seasons with Stackly's latest tech-wear collection.</p>
+                                <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                        <article class="featured-card reveal-up">
+                            <div class="card-img">
+                                <img src="assets/chloe-girl.webp" alt="Sustainability">
+                                <span class="card-date">Feb 2026</span>
+                            </div>
+                            <div class="card-body">
+                                <h3>Circular Fashion at Scale</h3>
+                                <p>How we're redefining sustainability in the heart of the concrete jungle.</p>
+                                <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                        <article class="featured-card reveal-up">
+                            <div class="card-img">
+                                <img src="assets/fashion-shoes-sneakers.webp" alt="Sneaker Culture">
+                                <span class="card-date">Jan 2026</span>
+                            </div>
+                            <div class="card-body">
+                                <h3>Next-Gen Sole: The Nano Revolution</h3>
+                                <p>Exploring the technology behind the most responsive cushioning in history.</p>
+                                <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Topic Explorer -->
+            <section class="section-padding topics-section">
+                <div class="container">
+                    <div class="topics-grid">
+                        <a href="#" class="topic-item reveal-scale">
+                            <div class="topic-icon"><i class="fas fa-bolt"></i></div>
+                            <span>Innovation</span>
+                        </a>
+                        <a href="#" class="topic-item reveal-scale">
+                            <div class="topic-icon"><i class="fas fa-leaf"></i></div>
+                            <span>Eco-Luxe</span>
+                        </a>
+                        <a href="#" class="topic-item reveal-scale">
+                            <div class="topic-icon"><i class="fas fa-users"></i></div>
+                            <span>Community</span>
+                        </a>
+                        <a href="#" class="topic-item reveal-scale">
+                            <div class="topic-icon"><i class="fas fa-camera-retro"></i></div>
+                            <span>Editorial</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. The Feed (Latest) -->
+            <section class="section-padding latest-feed">
+                <div class="container">
+                    <div class="feed-layout">
+                        <div class="feed-main">
+                            <div class="feed-item reveal-left">
+                                <div class="feed-img">
+                                    <img src="assets/aura-2.webp" alt="Aura 2">
+                                </div>
+                                <div class="feed-content">
+                                    <span class="feed-tag">LIFESTYLE</span>
+                                    <h4>Morning in the Metropolis</h4>
+                                    <p>Capturing the quiet moments before the city wakes up, featuring our neutral palette.</p>
+                                    <small>5 min read • by Alex Moore</small>
+                                </div>
+                            </div>
+                            <div class="feed-item reveal-left">
+                                <div class="feed-img">
+                                    <img src="assets/aura-3.webp" alt="Aura 3">
+                                </div>
+                                <div class="feed-content">
+                                    <span class="feed-tag">FOOTWEAR</span>
+                                    <h4>The Weight of Gold</h4>
+                                    <p>Delving into the prestige of limited edition metallic finishes this season.</p>
+                                    <small>8 min read • by Sarah Chen</small>
+                                </div>
+                            </div>
+                        </div>
+                        <aside class="feed-sidebar reveal-right">
+                            <div class="sidebar-widget trending-widget">
+                                <h3>Trending Now</h3>
+                                <ul>
+                                    <li><span>01</span> The Return of Oversized Knits</li>
+                                    <li><span>02</span> Sustainable Soles are Here</li>
+                                    <li><span>03</span> Tech-wear for the Office?</li>
+                                </ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Join the Circle (Newsletter) -->
+            <section class="newsletter-section reveal-up">
+                <div class="newsletter-container">
+                    <div class="newsletter-content">
+                        <span class="news-tag">JOIN THE INNER CIRCLE</span>
+                        <h3>Stay in the Loop</h3>
+                        <p>Be the first to know about new collections, exclusive drops, and urban style guides.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe Now <i
+                                    class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-grid">
+                        <!-- Brand & Social -->
+                        <div class="footer-column brand-col">
+                            <img src="assets/logo black (1).webp" alt="StacklyMax Logo" class="footer-logo">
+                            <p>Empowering urban explorers through high-fashion minimalism and premium sustainable
+                                design.</p>
+                            <div class="social-links">
+                                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                                <a href="404.html"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Quicklinks -->
+                        <div class="footer-column links-col">
+                            <h4>Quicklinks</h4>
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="shop.html">Shop</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="service.html">Service</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="login.html">Login</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Support -->
+                        <div class="footer-column links-col">
+                            <h4>Support</h4>
+                            <ul>
+                                <li><a href="404.html">Order Status</a></li>
+                                <li><a href="404.html">Shipping Policy</a></li>
+                                <li><a href="404.html">Returns & Exchanges</a></li>
+                                <li><a href="404.html">Privacy Policy</a></li>
+                                <li><a href="404.html">Terms of Use</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Locations -->
+                        <div class="footer-column address-col">
+                            <h4>Experience Us</h4>
+                            <p>Aiswarya Complex<br>Coimbatore,tamilnadu<br>USA</p>
+                            <p class="contact-email">hello@stacklymax.com</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 Stackly. All rights reserved.</p>
+                        <div class="payment-methods">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                            <i class="fab fa-apple-pay"></i>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-sidebar hidden">
+            <div class="sidebar-header">
+                <div class="back-btn"><i class="fas fa-chevron-left"></i></div>
+                <h2>My Cart</h2>
+                <div class="cart-icon"><i class="fas fa-shopping-bag"></i><span id="cart-count">0</span></div>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total"><span>Total:</span><span id="cart-total">$0.00</span></div>
+                <a href="404.html" class="btn btn-checkout" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Checkout</a>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Universal Reveal Animations
+            const revealUps = document.querySelectorAll('.reveal-up');
+            revealUps.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+                    y: 60, opacity: 0, duration: 1.4, ease: "power4.out"
+                });
+            });
+
+            gsap.from('.reveal-left', {
+                scrollTrigger: { trigger: '.reveal-left', start: "top 85%" },
+                x: -80, opacity: 0, duration: 1.5, ease: "power4.out"
+            });
+
+            gsap.from('.reveal-right', {
+                scrollTrigger: { trigger: '.reveal-right', start: "top 85%" },
+                x: 80, opacity: 0, duration: 1.5, ease: "power4.out"
+            });
+
+            const scales = document.querySelectorAll('.reveal-scale');
+            scales.forEach((el, index) => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%" },
+                    scale: 0.8, opacity: 0, duration: 1.2, delay: index * 0.1, ease: "back.out(1.7)"
+                });
+            });
+
+            // Parallax Hero
+            gsap.to('.parallax-img', {
+                scrollTrigger: {
+                    trigger: '.blog-hero',
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: 1
+                },
+                y: 150,
+                ease: "none"
+            });
+
+            // Text Gradient Animation
+            gsap.from('.hero-text h1 span', {
+                opacity: 0, duration: 2, delay: 0.5, ease: "power2.out"
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

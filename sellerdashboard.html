@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Stackly Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sellerdashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body class="seller-body">
+
+    <!-- Main layout wrapper -->
+    <div class="main-layout">
+        <div class="mobile-overlay"></div>
+        <aside class="left-sidebar seller-sidebar">
+            <div class="sidebar-top">
+                <img src="assets/logo black (1).webp" alt="Stackly Logo" class="main-logo">
+                <div class="close-sidebar"><i class="fas fa-times"></i></div>
+            </div>
+
+            <nav class="side-nav">
+                <div class="sidebar-label">NAVIGATION</div>
+                <ul>
+                    <li class="back-to-store"><a href="index.html"><i class="fas fa-arrow-left"></i> Back to Store</a></li>
+                </ul>
+
+                <div class="sidebar-label">MAIN MENU</div>
+                <ul>
+                    <li class="nav-item active" data-target="overview-content"><a href="javascript:void(0)"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li class="nav-item" data-target="products-content"><a href="javascript:void(0)"><i class="fas fa-box"></i> Inventory</a></li>
+                    <li class="nav-item" data-target="orders-content"><a href="javascript:void(0)"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                    <li class="nav-item" data-target="customers-content"><a href="javascript:void(0)"><i class="fas fa-users"></i> Customers</a></li>
+                </ul>
+
+                <div class="sidebar-label">ANALYTICS</div>
+                <ul>
+                    <li class="nav-item" data-target="revenue-content"><a href="javascript:void(0)"><i class="fas fa-chart-line"></i> Sales</a></li>
+                    <li class="nav-item" data-target="marketing-content"><a href="javascript:void(0)"><i class="fas fa-bullseye"></i> Marketing</a></li>
+                    <li class="nav-item" data-target="settings-content"><a href="javascript:void(0)"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=10b981&color=000" alt="Admin">
+                <div class="profile-info">
+                    <span class="p-name">Seller Partner</span>
+                    <span class="p-role">Professional Seller</span>
+                </div>
+                <a href="login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </aside>
+
+        <!-- Dashboard Content Area -->
+        <main class="content-area dashboard-area">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="h-left">
+                    <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+                </div>
+                <div class="welcome-text">
+                    <h1 id="section-title">Store Overview. 📈</h1>
+                    <p id="section-subtitle" class="subtext">Track your performance and manage your inventory here.</p>
+                </div>
+                <div class="h-right">
+                    <div class="search-box">
+                        <a href="404.html" style="text-decoration: none; color: inherit;"><i class="fas fa-search"></i></a>
+                        <input type="text" placeholder="Search data...">
+                    </div>
+                    
+                    <div class="h-icons">
+                        <a href="404.html" class="h-icon mobile-search-trigger"><i class="fas fa-search"></i></a>
+                        <a href="404.html" class="h-icon"><i class="fas fa-bell"></i><span class="dot"></span></a>
+                        <a href="404.html" class="h-icon"><i class="fas fa-comment-alt"></i></a>
+                    </div>
+                </div>
+            </header>
+            <div id="overview-content" class="dashboard-section">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up">
+                        <div class="stat-icon income"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-data">
+                            <span class="s-label">Store Sales</span>
+                            <h2 class="s-value">$124,592.00</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="stat-icon orders"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="stat-data">
+                            <span class="s-label">New Orders</span>
+                            <h2 class="s-value">1,205</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 8.2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s;">
+                        <div class="stat-icon users"><i class="fas fa-users"></i></div>
+                        <div class="stat-data">
+                            <span class="s-label">Store Followers</span>
+                            <h2 class="s-value">856</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 15.4%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.3s;">
+                        <div class="stat-icon conversion"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-data">
+                            <span class="s-label">Success Rate</span>
+                            <h2 class="s-value">3.24%</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 2.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Main Content -->
+                <div class="dashboard-grid">
+                    <!-- Sales Chart -->
+                    <div class="chart-container reveal-scale">
+                        <div class="chart-header">
+                            <h3>Sales Performance</h3>
+                            <div class="chart-actions">
+                                <span id="btn-monthly" class="active">Monthly</span>
+                                <span id="btn-weekly">Weekly</span>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-orders reveal-scale" style="animation-delay: 0.2s;">
+                        <div class="chart-header">
+                            <h3>Recent Orders</h3>
+                            <a href="404.html" class="view-all">View All</a>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Product</th>
+                                        <th>Buyer</th>
+                                        <th>Revenue</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-label="ID">#9402</td>
+                                        <td data-label="Product"><div class="p-item"><img src="assets/product_1.webp"> Tote Bag</div></td>
+                                        <td data-label="Customer">John Smith</td>
+                                        <td data-label="Amount">$45.00</td>
+                                        <td data-label="Status"><span class="status complete">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID">#9401</td>
+                                        <td data-label="Product"><div class="p-item"><img src="assets/product_2.webp"> Leather Boots</div></td>
+                                        <td data-label="Customer">Sarah Kone</td>
+                                        <td data-label="Amount">$124.00</td>
+                                        <td data-label="Status"><span class="status shipping">Shipping</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID">#9400</td>
+                                        <td data-label="Product"><div class="p-item"><img src="assets/product_3.webp"> Sneakers</div></td>
+                                        <td data-label="Customer">Mike Ross</td>
+                                        <td data-label="Amount">$89.00</td>
+                                        <td data-label="Status"><span class="status pending">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="distribution-charts reveal-scale" style="animation-delay: 0.3s;">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Category Sales</h3>
+                        </div>
+                        <div class="donut-wrap">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Device Source</h3>
+                        </div>
+                        <div class="donut-wrap">
+                            <canvas id="deviceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Management Section -->
+            <div id="products-content" class="dashboard-section" style="display:none">
+                <div class="product-controls reveal-up">
+                    <div class="p-search">
+                        <a href="404.html" style="text-decoration: none; color: inherit;"><i class="fas fa-search"></i></a>
+                        <input type="text" id="productSearch" placeholder="Search my listings...">
+                    </div>
+                    <a href="404.html" class="add-product-btn" style="text-decoration: none;"><i class="fas fa-plus"></i> Add New Listing</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up" style="border-bottom: 4px solid var(--admin-accent);">
+                        <div class="p-stat-info">
+                            <span class="s-label">Total Listings</span>
+                            <h2 class="s-value">124</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s; border-bottom: 4px solid #ffab00;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Active Items</span>
+                            <h2 class="s-value">112</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s; border-bottom: 4px solid #ff4d4d;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Out of Stock</span>
+                            <h2 class="s-value" style="color: #ff4d4d;">12</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container reveal-scale">
+                    <div class="table-wrap">
+                        <table class="products-table" id="sellerInventoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Details</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock Level</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="product-row">
+                                    <td><img src="assets/product_1.webp" class="p-thumb"></td>
+                                    <td data-label="Details">
+                                        <div class="p-info">
+                                            <strong>Premium Canvas Tote</strong>
+                                            <span class="p-id">#PRD-9402</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Category"><span class="cat-badge bag">Bags</span></td>
+                                    <td data-label="Price" class="p-price">$45.00</td>
+                                    <td data-label="Stock">
+                                        <div class="stock-progress">
+                                            <div class="progress-bar"><div class="progress-inner" style="width: 80%; background: #4dc4d0;"></div></div>
+                                            <span class="stock-count">42 unit</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-edit"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="product-row">
+                                    <td><img src="assets/shoe_nike.webp" class="p-thumb"></td>
+                                    <td data-label="Details"><div class="p-info"><strong>Nike Air Zoom</strong><span class="p-id">#PRD-9401</span></div></td>
+                                    <td data-label="Category"><span class="cat-badge shoes">Footwear</span></td>
+                                    <td data-label="Price" class="p-price">$180.00</td>
+                                    <td data-label="Stock">
+                                        <div class="stock-progress">
+                                            <div class="progress-bar"><div class="progress-inner" style="width: 30%; background: #ffab00;"></div></div>
+                                            <span class="stock-count">15 unit</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Status"><span class="status pending">Low Stock</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-edit"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="product-row">
+                                    <td><img src="assets/mens_dress_1.webp" class="p-thumb"></td>
+                                    <td data-label="Details"><div class="p-info"><strong>Urban Peak Jacket</strong><span class="p-id">#PRD-9400</span></div></td>
+                                    <td data-label="Category"><span class="cat-badge apparel">Apparel</span></td>
+                                    <td data-label="Price" class="p-price">$89.00</td>
+                                    <td data-label="Stock">
+                                        <div class="stock-progress">
+                                            <div class="progress-bar"><div class="progress-inner" style="width: 10%; background: #ff4d4d;"></div></div>
+                                            <span class="stock-count">5 unit</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Status"><span class="status pending">Low Stock</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-edit"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="product-row">
+                                    <td><img src="assets/chloe-bag.webp" class="p-thumb"></td>
+                                    <td data-label="Details"><div class="p-info"><strong>Chloe Leather Bag</strong><span class="p-id">#PRD-9399</span></div></td>
+                                    <td data-label="Category"><span class="cat-badge luxury">Luxury</span></td>
+                                    <td data-label="Price" class="p-price">$2,450.00</td>
+                                    <td data-label="Stock">
+                                        <div class="stock-progress">
+                                            <div class="progress-bar"><div class="progress-inner" style="width: 0%; background: #eee;"></div></div>
+                                            <span class="stock-count">0 unit</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Status"><span class="status complete" style="background:#ffecec; color:#ff4d4d; border:1px solid #ff4d4d;">Out of Stock</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-edit"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="product-row">
+                                    <td><img src="assets/sunglass-1.webp" class="p-thumb"></td>
+                                    <td data-label="Details"><div class="p-info"><strong>Retro Aviators</strong><span class="p-id">#PRD-9398</span></div></td>
+                                    <td data-label="Category"><span class="cat-badge acc">Accessories</span></td>
+                                    <td data-label="Price" class="p-price">$120.00</td>
+                                    <td data-label="Stock">
+                                        <div class="stock-progress">
+                                            <div class="progress-bar"><div class="progress-inner" style="width: 90%; background: #4dc4d0;"></div></div>
+                                            <span class="stock-count">65 unit</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-edit"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Management Section -->
+            <div id="orders-content" class="dashboard-section" style="display:none">
+                <div class="section-header reveal-up">
+                    <div class="h-title">
+                        <h2>Sales Orders. 🛒</h2>
+                    </div>
+                </div>
+                <div class="product-controls reveal-up">
+                    <div class="p-search">
+                        <a href="404.html" style="text-decoration: none; color: inherit;"><i class="fas fa-search"></i></a>
+                        <input type="text" id="orderSearch" placeholder="Search orders by ID, Buyer...">
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up" style="border-bottom: 4px solid var(--admin-accent);">
+                        <div class="p-stat-info">
+                            <span class="s-label">New Orders</span>
+                            <h2 class="s-value">1,420</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s; border-bottom: 4px solid #ffab00;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Processing</span>
+                            <h2 class="s-value">45</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s; border-bottom: 4px solid #2ecc71;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Delivered</span>
+                            <h2 class="s-value">980</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container reveal-scale">
+                    <div class="table-wrap">
+                        <table class="Inventory-table" id="adminOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="order-row">
+                                    <td data-label="ID"><strong>#ORD-9402</strong></td>
+                                    <td data-label="Customer">
+                                        <div class="p-info"><strong>John Smith</strong><span class="p-id">john.smith@email.com</span></div>
+                                    </td>
+                                    <td data-label="Product">Canvas Tote Bag</td>
+                                    <td data-label="Price" class="p-price">$45.00</td>
+                                    <td data-label="Date">23 Mar, 10:45 AM</td>
+                                    <td data-label="Status"><span class="status complete" style="background: #e6f9ed; color: #2ecc71;">Delivered</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-eye"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="order-row">
+                                    <td data-label="ID"><strong>#ORD-9401</strong></td>
+                                    <td data-label="Customer">
+                                        <div class="p-info"><strong>Sarah Kone</strong><span class="p-id">skone.shop@email.com</span></div>
+                                    </td>
+                                    <td data-label="Product">Nike Air Zoom</td>
+                                    <td data-label="Price" class="p-price">$180.00</td>
+                                    <td data-label="Date">23 Mar, 09:15 AM</td>
+                                    <td data-label="Status"><span class="status pending">Processing</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-eye"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="order-row">
+                                    <td data-label="ID"><strong>#ORD-9400</strong></td>
+                                    <td data-label="Customer">
+                                        <div class="p-info"><strong>Mike Ross</strong><span class="p-id">m.ross@law.com</span></div>
+                                    </td>
+                                    <td data-label="Product">Retro Aviators x2</td>
+                                    <td data-label="Price" class="p-price">$240.00</td>
+                                    <td data-label="Date">22 Mar, 18:30 PM</td>
+                                    <td data-label="Status"><span class="status shipping" style="background:#e0faff; color:#4dc4d0; border:none;">Shipped</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-eye"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                                <tr class="order-row">
+                                    <td data-label="ID"><strong>#ORD-9399</strong></td>
+                                    <td data-label="Customer">
+                                        <div class="p-info"><strong>Elena Gilbert</strong><span class="p-id">elena.g@email.com</span></div>
+                                    </td>
+                                    <td data-label="Product">Chloe Leather Bag</td>
+                                    <td data-label="Price" class="p-price">$2,450.00</td>
+                                    <td data-label="Date">22 Mar, 15:20 PM</td>
+                                    <td data-label="Status"><span class="status complete" style="background: #ffecec; color: #ff4d4d; border: 1px solid #ff4d4d;">Cancelled</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-eye"></i></a><a href="404.html" class="del"><i class="fas fa-trash"></i></a></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Management Section -->
+            <div id="customers-content" class="dashboard-section" style="display:none">
+                <div class="product-controls reveal-up">
+                    <div class="p-search">
+                        <a href="404.html" style="text-decoration: none; color: inherit;"><i class="fas fa-search"></i></a>
+                        <input type="text" id="customerSearch" placeholder="Search customers by name, email...">
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up" style="border-bottom: 4px solid var(--admin-accent);">
+                        <div class="p-stat-info">
+                            <span class="s-label">Total Users</span>
+                            <h2 class="s-value">8,420</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s; border-bottom: 4px solid #ffab00;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Active Now</span>
+                            <h2 class="s-value">42</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s; border-bottom: 4px solid #2ecc71;">
+                        <div class="p-stat-info">
+                            <span class="s-label">New Members</span>
+                            <h2 class="s-value">124</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container reveal-scale">
+                    <div class="table-wrap">
+                        <table class="Inventory-table" id="adminCustomersTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Email</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Joined Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="customer-row">
+                                    <td data-label="Member">
+                                        <div class="p-info"><strong>John Smith</strong><span class="p-id"><i class="fas fa-circle" style="color:#2ecc71; font-size:8px;"></i> Online</span></div>
+                                    </td>
+                                    <td data-label="Email">john.smith@email.com</td>
+                                    <td data-label="Orders">12 Orders</td>
+                                    <td data-label="Spent" class="p-price">$1,420.00</td>
+                                    <td data-label="Joined">15 Jan, 2024</td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-envelope"></i></a><a href="404.html" class="del"><i class="fas fa-ban"></i></a></div></td>
+                                </tr>
+                                <tr class="customer-row">
+                                    <td data-label="Member">
+                                        <div class="p-info"><strong>Sarah Kone</strong><span class="p-id"><i class="fas fa-circle" style="color:#ffab00; font-size:8px;"></i> Away</span></div>
+                                    </td>
+                                    <td data-label="Email">skone.shop@email.com</td>
+                                    <td data-label="Orders">8 Orders</td>
+                                    <td data-label="Spent" class="p-price">$850.00</td>
+                                    <td data-label="Joined">02 Feb, 2024</td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-envelope"></i></a><a href="404.html" class="del"><i class="fas fa-ban"></i></a></div></td>
+                                </tr>
+                                <tr class="customer-row">
+                                    <td data-label="Member">
+                                        <div class="p-info"><strong>Mike Ross</strong><span class="p-id"><i class="fas fa-circle" style="color:#ccc; font-size:8px;"></i> Offline</span></div>
+                                    </td>
+                                    <td data-label="Email">m.ross@law.com</td>
+                                    <td data-label="Orders">2 Orders</td>
+                                    <td data-label="Spent" class="p-price">$240.00</td>
+                                    <td data-label="Joined">10 Mar, 2024</td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-envelope"></i></a><a href="404.html" class="del"><i class="fas fa-ban"></i></a></div></td>
+                                </tr>
+                                <tr class="customer-row">
+                                    <td data-label="Member">
+                                        <div class="p-info"><strong>Elena Gilbert</strong><span class="p-id"><i class="fas fa-circle" style="color:#ccc; font-size:8px;"></i> Offline</span></div>
+                                    </td>
+                                    <td data-label="Email">elena.g@email.com</td>
+                                    <td data-label="Orders">0 Orders</td>
+                                    <td data-label="Spent" class="p-price">$0.00</td>
+                                    <td data-label="Joined">22 Mar, 2024</td>
+                                    <td data-label="Status"><span class="status complete" style="background:#ffecec; color:#ff4d4d; border:1px solid #ff4d4d;">Blocked</span></td>
+                                    <td data-label="Actions"><div class="p-actions"><a href="404.html"><i class="fas fa-envelope"></i></a><a href="404.html" class="del"><i class="fas fa-undo"></i></a></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Analytics Section -->
+            <div id="revenue-content" class="dashboard-section" style="display:none">
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up" style="border-bottom: 4px solid var(--admin-accent);">
+                        <div class="p-stat-info">
+                            <span class="s-label">Gross Sales</span>
+                            <h2 class="s-value">$142,590.00</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 18%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s; border-bottom: 4px solid #2ecc71;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Net Profit</span>
+                            <h2 class="s-value">$98,420.00</h2>
+                            <span class="s-trend up"><i class="fas fa-arrow-up"></i> 14.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s; border-bottom: 4px solid #ffab00;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Avg. Order Value</span>
+                            <h2 class="s-value">$68.50</h2>
+                            <span class="s-trend down"><i class="fas fa-arrow-down"></i> 2.4%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-container reveal-scale">
+                        <div class="chart-header">
+                            <h3>Sales Trends</h3>
+                        </div>
+                        <div class="chart-body" style="height: 350px;">
+                            <canvas id="SalesTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container reveal-scale" style="animation-delay: 0.2s;">
+                        <div class="chart-header">
+                            <h3>Sales Distribution</h3>
+                        </div>
+                        <div class="donut-wrap" style="height: 300px;">
+                            <canvas id="SalesCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container reveal-scale">
+                    <div class="chart-header">
+                        <h3>Transaction Logs</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="Inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Orders</th>
+                                    <th>Tax</th>
+                                    <th>Gross</th>
+                                    <th>Net</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Date">23 Mar, 2024</td>
+                                    <td data-label="Orders">45</td>
+                                    <td data-label="Tax">$420.00</td>
+                                    <td data-label="Gross">$8,420.00</td>
+                                    <td data-label="Net" style="color: #2ecc71; font-weight: 700;">$8,000.00</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Date">22 Mar, 2024</td>
+                                    <td data-label="Orders">38</td>
+                                    <td data-label="Tax">$310.00</td>
+                                    <td data-label="Gross">$6,240.00</td>
+                                    <td data-label="Net" style="color: #2ecc71; font-weight: 700;">$5,930.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Analytics Section -->
+            <div id="marketing-content" class="dashboard-section" style="display:none">
+                <div class="stats-grid">
+                    <div class="stat-card reveal-up" style="border-bottom: 4px solid #3498db;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Avg. CTR</span>
+                            <h2 class="s-value">4.2%</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.1s; border-bottom: 4px solid #e74c3c;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Ad ROI</span>
+                            <h2 class="s-value">3.5x</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card reveal-up" style="animation-delay: 0.2s; border-bottom: 4px solid #9b59b6;">
+                        <div class="p-stat-info">
+                            <span class="s-label">Social Reach</span>
+                            <h2 class="s-value">250K</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-container reveal-scale">
+                        <div class="chart-header">
+                            <h3>Campaign Performance</h3>
+                        </div>
+                        <div class="chart-body" style="height: 350px;">
+                            <canvas id="marketingBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container reveal-scale" style="animation-delay: 0.2s;">
+                        <div class="chart-header">
+                            <h3>Lead Sources</h3>
+                        </div>
+                        <div class="donut-wrap" style="height: 300px;">
+                            <canvas id="marketingSourceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container reveal-scale" style="margin-top: 2rem;">
+                    <div class="chart-header">
+                        <h3>Active Campaigns</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="Inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Campaign</th>
+                                    <th>Channel</th>
+                                    <th>Budget</th>
+                                    <th>Conversion</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Campaign">Summer Sale '24</td>
+                                    <td data-label="Channel"><i class="fas fa-globe" style="color:#3498db;"></i> Social Channel 1</td>
+                                    <td data-label="Budget">$5,000</td>
+                                    <td data-label="Conv.">12.5%</td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Campaign">New Collection Launch</td>
+                                    <td data-label="Channel"><i class="fas fa-hashtag" style="color:#9b59b6;"></i> Social Channel 2</td>
+                                    <td data-label="Budget">$3,200</td>
+                                    <td data-label="Conv.">8.2%</td>
+                                    <td data-label="Status"><span class="status complete">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Campaign">Flash Sale SMS</td>
+                                    <td data-label="Channel"><i class="fas fa-mobile-alt" style="color:#2ecc71;"></i> Mobile Channel</td>
+                                    <td data-label="Budget">$800</td>
+                                    <td data-label="Conv.">24.1%</td>
+                                    <td data-label="Status"><span class="status pending" style="background:#fff4e5; color:#ffab00;">Paused</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="settings-content" class="dashboard-section" style="display:none">
+                <div class="settings-suite reveal-up">
+                    <!-- Left Sidebar Nav -->
+                    <div class="settings-nav-pane">
+                        <div class="settings-nav-item active" data-tab="profile-tab">
+                            <i class="fas fa-id-card"></i>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="settings-nav-item" data-tab="security-tab">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Security</span>
+                        </div>
+                        <div class="settings-nav-item" data-tab="branding-tab">
+                            <i class="fas fa-palette"></i>
+                            <span>Branding</span>
+                        </div>
+                        <div class="settings-nav-item" data-tab="store-tab">
+                            <i class="fas fa-cogs"></i>
+                            <span>System</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Content Pane -->
+                    <div class="settings-content-pane">
+                        <!-- Profile Tab -->
+                        <div id="profile-tab" class="settings-tab-content active">
+                            <div class="s-section-header">
+                                <h2>Account Identity</h2>
+                                <p>Customize how you appear to others and manage your contact info.</p>
+                            </div>
+
+                            <div class="avatar-upload-wrap">
+                                <div class="avatar-preview">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="avatar-info">
+                                    <h4>Profile Avatar</h4>
+                                    <p>Upload a square image (min 400x400px). Supports JPG, PNG.</p>
+                                    <a href="404.html" class="btn-upload" style="text-decoration: none;">Change Photo</a>
+                                </div>
+                            </div>
+
+                            <div class="s-grid">
+                                <div class="s-form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="seller-firstname" placeholder="Enter First Name" class="s-input">
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="seller-lastname" placeholder="Enter Last Name" class="s-input">
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Professional Email</label>
+                                    <input type="email" id="seller-email" placeholder="Enter Professional Email" class="s-input">
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Phone Line</label>
+                                    <input type="text" id="seller-phone" placeholder="Enter Phone Line" class="s-input">
+                                </div>
+                            </div>
+
+                            <div class="s-btn-footer">
+                                <button type="button" class="btn-primary-gradient btn-apply-seller-profile">Apply Profile Changes</button>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div id="security-tab" class="settings-tab-content">
+                            <div class="s-section-header">
+                                <h2>Safe &amp; Secure</h2>
+                                <p>Monitor your account health and manage access credentials.</p>
+                            </div>
+
+                            <div class="s-grid">
+                                <div class="s-form-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="s-input" placeholder="Enter new password">
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" class="s-input" placeholder="Confirm new password">
+                                </div>
+                                <div class="s-form-group s-full-width">
+                                    <label>Two-Factor Authentication</label>
+                                    <div class="toggle-row">
+                                        <div class="toggle-label">
+                                            <strong>Enable 2FA</strong>
+                                            <span>Add an extra layer of security to your account</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-track"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <div class="toggle-label">
+                                            <strong>Login Notifications</strong>
+                                            <span>Get notified on every new sign-in</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-track"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h4 style="margin-bottom: 1rem; font-size: 1rem; font-weight: 800; color: var(--admin-text);">Active Sessions</h4>
+                                <div class="security-logs-list">
+                                    <div class="security-log-item">
+                                        <div class="log-device-icon"><i class="fab fa-chrome"></i></div>
+                                        <div class="log-info">
+                                            <strong>Chrome on Windows 11</strong>
+                                            <span><span class="log-status-dot"></span>New York, USA &bull; Active now</span>
+                                        </div>
+                                        <button class="btn-terminate">Terminate</button>
+                                    </div>
+                                    <div class="security-log-item">
+                                        <div class="log-device-icon"><i class="fab fa-safari"></i></div>
+                                        <div class="log-info">
+                                            <strong>Safari on iPhone 15 Pro</strong>
+                                            <span><span class="log-status-dot inactive"></span>London, UK &bull; 2 hours ago</span>
+                                        </div>
+                                        <button class="btn-logged-out">Logged out</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="s-btn-footer">
+                                <a href="404.html" class="btn-outline" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Update Password</a>
+                                <a href="404.html" class="btn-primary-gradient" style="background: linear-gradient(135deg, #e74c3c, #c0392b); text-decoration: none; display: flex; align-items: center; justify-content: center;">Revoke All Sessions</a>
+                            </div>
+                        </div>
+
+                        <!-- Branding Tab -->
+                        <div id="branding-tab" class="settings-tab-content">
+                            <div class="s-section-header">
+                                <h2>Visual Identity</h2>
+                                <p>Configure your brand's presence across the marketplace.</p>
+                            </div>
+
+                            <div class="s-grid">
+                                <div class="s-form-group s-full-width">
+                                    <label>Company Display Name</label>
+                                    <input type="text" value="STACKLYMAX Global" class="s-input">
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Brand Primary Color</label>
+                                    <div style="display: flex; gap: 1rem; align-items: center;">
+                                        <input type="color" value="#10b981" style="width: 50px; height: 50px; border: none; padding: 0; background: none; border-radius: 10px; cursor: pointer;">
+                                        <input type="text" value="#10b981" class="s-input" style="width: 120px;">
+                                    </div>
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Support Hotline</label>
+                                    <input type="text" value="+1 (888) STACKLY" class="s-input">
+                                </div>
+                            </div>
+
+                            <div class="s-btn-footer">
+                                <a href="404.html" class="btn-primary-gradient" style="background: linear-gradient(135deg, #2ecc71, #27ae60); color: #fff !important; text-decoration: none; display: flex; align-items: center; justify-content: center;">Save Brand Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- System Tab -->
+                        <div id="store-tab" class="settings-tab-content">
+                            <div class="s-section-header">
+                                <h2>Global Configuration</h2>
+                                <p>Set system-wide languages, currencies, and maintenance rules.</p>
+                            </div>
+
+                            <div class="s-grid">
+                                <div class="s-form-group">
+                                    <label>Store Currency</label>
+                                    <select class="s-input">
+                                        <option selected>USD - United States Dollar</option>
+                                        <option>EUR - Euro</option>
+                                        <option>JPY - Japanese Yen</option>
+                                    </select>
+                                </div>
+                                <div class="s-form-group">
+                                    <label>Timezone</label>
+                                    <select class="s-input">
+                                        <option selected>(GMT-05:00) Eastern Time</option>
+                                        <option>(GMT+00:00) London</option>
+                                        <option>(GMT+08:00) Singapore</option>
+                                    </select>
+                                </div>
+                                <div class="s-form-group s-full-width">
+                                    <label>System Controls</label>
+                                    <div class="toggle-row">
+                                        <div class="toggle-label">
+                                            <strong>Maintenance Mode</strong>
+                                            <span>Prevents customers from accessing the storefront</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-track"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <div class="toggle-label">
+                                            <strong>Guest Checkout</strong>
+                                            <span>Allow purchases without account registration</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-track"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <div class="toggle-label">
+                                            <strong>Email Notifications</strong>
+                                            <span>Send automated order and shipping emails</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-track"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="s-btn-footer">
+                                <a href="404.html" class="btn-outline" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Reset Defaults</a>
+                                <a href="404.html" class="btn-primary-gradient" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Update Global System</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+                    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sidebar Toggle for Mobile
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const sidebar = document.querySelector('.left-sidebar');
+            const overlay = document.querySelector('.mobile-overlay');
+            const closeBtn = document.querySelector('.close-sidebar');
+
+            if (menuBtn && sidebar && overlay) {
+                menuBtn.addEventListener('click', () => {
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                });
+
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                });
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        sidebar.classList.remove('active');
+                        overlay.classList.remove('active');
+                    });
+                }
+            }
+
+            // Navigation Logic
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.dashboard-section');
+            const sectionTitle = document.getElementById('section-title');
+            const sectionSubtitle = document.getElementById('section-subtitle');
+
+            const titleMap = {
+                'overview-content': { title: 'Store Overview <i class="fas fa-chart-line" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Track your performance and manage your inventory here.' },
+                'products-content': { title: 'My Inventory <i class="fas fa-box" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Manage your listings, stock levels, and product details.' },
+                'orders-content': { title: 'Sales Orders <i class="fas fa-shopping-cart" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'View and process your incoming store orders.' },
+                'customers-content': { title: 'Store Buyers <i class="fas fa-users" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Manage your customer relationships and history.' },
+                'revenue-content': { title: 'Sales Analytics <i class="fas fa-dollar-sign" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Deep dive into your revenue and profit trends.' },
+                'marketing-content': { title: 'Marketing Tools <i class="fas fa-bullseye" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Boost your sales with campaigns and promotions.' },
+                'settings-content': { title: 'Store Settings <i class="fas fa-cog" style="color: var(--seller-accent); margin-left: 10px;"></i>', subtitle: 'Configure your profile, security, and store preferences.' }
+            };
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetId = item.getAttribute('data-target');
+                    if (!targetId) return;
+
+                    // Update UI State
+                    navItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    // Switch Sections
+                    sections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.style.display = 'block';
+                            // Force opacity to 1 at completion to prevent 'faded' look
+                            gsap.fromTo(section, 
+                                { opacity: 0, y: 15 }, 
+                                { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', onComplete: () => { section.style.opacity = 1; } }
+                            );
+                            
+                            // Specific Chart Initializations
+                            if (targetId === 'revenue-content') initSalesCharts();
+                            if (targetId === 'marketing-content') initMarketingCharts();
+                        } else {
+                            section.style.display = 'none';
+                            section.style.opacity = 0;
+                        }
+                    });
+
+                    // Update Headers
+                    if (titleMap[targetId]) {
+                        sectionTitle.innerHTML = titleMap[targetId].title;
+                        sectionSubtitle.innerText = titleMap[targetId].subtitle;
+                    }
+
+                    // Mobile Menu Close
+                    if (window.innerWidth <= 768 && sidebar) {
+                        sidebar.classList.remove('active');
+                        overlay.classList.remove('active');
+                    }
+                });
+            });
+
+            // Settings Tab Switching
+            const settingsTabs = document.querySelectorAll('.settings-nav-item');
+            const settingsContents = document.querySelectorAll('.settings-tab-content');
+
+            settingsTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.getAttribute('data-tab');
+                    settingsTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    settingsContents.forEach(c => {
+                        c.classList.remove('active');
+                        if (c.id === targetTab) {
+                            c.classList.add('active');
+                            gsap.fromTo(c, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'all' });
+                        }
+                    });
+                });
+            });
+
+            // Search Filters
+            const productSearch = document.getElementById('productSearch');
+            if (productSearch) {
+                productSearch.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    document.querySelectorAll('.product-row').forEach(row => {
+                        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+                    });
+                });
+            }
+
+            const orderSearch = document.getElementById('orderSearch');
+            if (orderSearch) {
+                orderSearch.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    document.querySelectorAll('.order-row').forEach(row => {
+                        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+                    });
+                });
+            }
+
+            const customerSearch = document.getElementById('customerSearch');
+            if (customerSearch) {
+                customerSearch.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    document.querySelectorAll('.customer-row').forEach(row => {
+                        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+                    });
+                });
+            }
+
+            // Page Entrance Animation
+            gsap.from('.stat-card', { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out' });
+
+            // Profile Validation Logic
+            const btnApplySellerProfile = document.querySelector('.btn-apply-seller-profile');
+            const sellerProfileTab = document.getElementById('profile-tab');
+            if (btnApplySellerProfile && sellerProfileTab) {
+                btnApplySellerProfile.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const firstName = document.getElementById('seller-firstname').value.trim();
+                    const lastName = document.getElementById('seller-lastname').value.trim();
+                    const email = document.getElementById('seller-email').value.trim();
+                    const phone = document.getElementById('seller-phone').value.trim();
+
+                    if (!firstName || !lastName || !email || !phone) {
+                        alert('please fill the all fields');
+                        return;
+                    }
+
+                    if (!email.toLowerCase().endsWith('@gmail.com') || !/^\d+$/.test(phone)) {
+                        alert('please enter valid details');
+                        return;
+                    }
+
+                    window.location.href = '404.html';
+                });
+            }
+
+            // Charts
+            initMainCharts();
+        });
+
+        function initMainCharts() {
+            const canvas = document.getElementById('salesChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+            gradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+            const monthlyData = [12000, 19000, 15000, 25000, 22000, 30000];
+            const monthlyLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+            const weeklyData = [4500, 5200, 3800, 6100, 4900, 7200, 5800];
+            const weeklyLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+            const salesChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: monthlyLabels,
+                    datasets: [{
+                        label: 'Sales',
+                        data: monthlyData,
+                        borderColor: '#10b981',
+                        borderWidth: 4,
+                        fill: true,
+                        backgroundColor: gradient,
+                        tension: 0.4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#10b981',
+                        pointRadius: 6
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Toggle Logic
+            const btnMonthly = document.getElementById('btn-monthly');
+            const btnWeekly = document.getElementById('btn-weekly');
+
+            if (btnMonthly && btnWeekly) {
+                btnWeekly.addEventListener('click', () => {
+                    salesChart.data.labels = weeklyLabels;
+                    salesChart.data.datasets[0].data = weeklyData;
+                    salesChart.update();
+                    btnWeekly.classList.add('active');
+                    btnMonthly.classList.remove('active');
+                });
+
+                btnMonthly.addEventListener('click', () => {
+                    salesChart.data.labels = monthlyLabels;
+                    salesChart.data.datasets[0].data = monthlyData;
+                    salesChart.update();
+                    btnMonthly.classList.add('active');
+                    btnWeekly.classList.remove('active');
+                });
+            }
+
+            // Category Chart
+            const ctx2Dom = document.getElementById('categoryChart');
+            if(ctx2Dom) {
+                const ctx2 = ctx2Dom.getContext('2d');
+                new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Shoes', 'Bags', 'Accessories'],
+                        datasets: [{
+                            data: [55, 25, 20],
+                            backgroundColor: ['#10b981', '#4dc4d0', '#384e72'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+
+            // Device Chart
+            const ctx3Dom = document.getElementById('deviceChart');
+            if(ctx3Dom) {
+                const ctx3 = ctx3Dom.getContext('2d');
+                new Chart(ctx3, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Mobile', 'Desktop', 'Tablet'],
+                        datasets: [{
+                            data: [65, 25, 10],
+                            backgroundColor: ['#10b981', '#ffab00', '#ff4d4d'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+        }
+
+        function initSalesCharts() {
+            if(window.SalesChartsInitialized) return;
+            const canvas4 = document.getElementById('SalesTrendChart');
+            if(!canvas4) return;
+            const ctx4 = canvas4.getContext('2d');
+            new Chart(ctx4, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Sales',
+                        data: [25000, 32000, 28000, 42000],
+                        borderColor: '#10b981',
+                        borderWidth: 4,
+                        tension: 0.4
+                    }]
+                },
+            });
+
+            // Sales Distribution Chart for Revenue Section
+            const canvas5 = document.getElementById('SalesCategoryChart');
+            if(canvas5) {
+                const ctx5 = canvas5.getContext('2d');
+                new Chart(ctx5, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Direct', 'Social', 'Referral'],
+                        datasets: [{
+                            data: [45, 35, 20],
+                            backgroundColor: ['#10b981', '#3498db', '#9b59b6'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+            window.SalesChartsInitialized = true;
+        }
+
+        function initMarketingCharts() {
+            if(window.marketingChartsInitialized) return;
+            const canvas6 = document.getElementById('marketingBarChart');
+            if(!canvas6) return;
+            const ctx6 = canvas6.getContext('2d');
+            new Chart(ctx6, {
+                type: 'bar',
+                data: {
+                    labels: ['Summer Sale', 'New Launch', 'SMS Flash', 'Email Weekly'],
+                    datasets: [{
+                        label: 'ROI',
+                        data: [4.2, 3.8, 5.5, 2.9],
+                        backgroundColor: '#10b981',
+                        borderRadius: 10
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            window.marketingChartsInitialized = true;
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+

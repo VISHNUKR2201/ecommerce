@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi, Stackly! 👋 | E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Modern Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Slideshow Dependencies (Legacy) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+</head>
+
+<body class="main-layout bg-light loading">
+    <!-- Loader Page -->
+    <div id="loader-overlay" class="loader-overlay">
+        <div class="truckWrapper">
+            <div class="truckBody">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 198 93" class="trucksvg">
+                    <path stroke-width="3" stroke="#282828" fill="#F83D3D"
+                        d="M135 22.5H177.264C178.295 22.5 179.22 23.133 179.594 24.0939L192.33 56.8443C192.442 57.1332 192.5 57.4404 192.5 57.7504V89C192.5 90.3807 191.381 91.5 190 91.5H135C133.619 91.5 132.5 90.3807 132.5 89V25C132.5 23.6193 133.619 22.5 135 22.5Z">
+                    </path>
+                    <path stroke-width="3" stroke="#282828" fill="#7D7C7C"
+                        d="M146 33.5H181.741C182.779 33.5 183.709 34.1415 184.078 35.112L190.538 52.112C191.16 53.748 189.951 55.5 188.201 55.5H146C144.619 55.5 143.5 54.3807 143.5 53V36C143.5 34.6193 144.619 33.5 146 33.5Z">
+                    </path>
+                    <path stroke-width="2" stroke="#282828" fill="#282828"
+                        d="M150 65C150 65.39 149.763 65.8656 149.127 66.2893C148.499 66.7083 147.573 67 146.5 67C145.427 67 144.501 66.7083 143.873 66.2893C143.237 65.8656 143 65.39 143 65C143 64.61 143.237 64.1344 143.873 63.7107C144.501 63.2917 145.427 63 146.5 63C147.573 63 148.499 63.2917 149.127 63.7107C149.763 64.1344 150 64.61 150 65Z">
+                    </path>
+                    <rect stroke-width="2" stroke="#282828" fill="#FFFCAB" rx="1" height="7" width="5" y="63" x="187">
+                    </rect>
+                    <rect stroke-width="2" stroke="#282828" fill="#282828" rx="1" height="11" width="4" y="81" x="193">
+                    </rect>
+                    <rect stroke-width="3" stroke="#282828" fill="#DFDFDF" rx="2.5" height="90" width="121" y="1.5"
+                        x="6.5"></rect>
+                    <rect stroke-width="2" stroke="#282828" fill="#DFDFDF" rx="2" height="4" width="6" y="84" x="1">
+                    </rect>
+                </svg>
+            </div>
+            <div class="truckTires">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+                    <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+                    <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+                    <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+                    <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+                </svg>
+            </div>
+            <div class="road"></div>
+            <svg xml:space="preserve" viewBox="0 0 453.459 453.459" xmlns:xlink="http://www.w3.org/1999/xlink"
+                xmlns="http://www.w3.org/2000/svg" id="Capa_1" version="1.1" fill="#000000" class="lampPost">
+                <path d="M252.882,0c-37.781,0-68.686,29.953-70.245,67.358h-6.917v8.954c-26.109,2.163-45.463,10.011-45.463,19.366h9.993
+        c-1.65,5.146-2.507,10.54-2.507,16.017c0,28.956,23.558,52.514,52.514,52.514c28.956,0,52.514-23.558,52.514-52.514
+        c0-5.478-0.856-10.872-2.506-16.017h9.992c0-9.354-19.352-17.204-45.463-19.366v-8.954h-6.149C200.189,38.779,223.924,16,252.882,16
+        c29.952,0,54.32,24.368,54.32,54.32c0,28.774-11.078,37.009-25.105,47.437c-17.444,12.968-37.216,27.667-37.216,78.884v113.914
+        h-0.797c-5.068,0-9.174,4.108-9.174,9.177c0,2.844,1.293,5.383,3.321,7.066c-3.432,27.933-26.851,95.744-8.226,115.459v11.202h45.75
+        v-11.202c18.625-19.715-4.794-87.527-8.227-115.459c2.029-1.683,3.322-4.223,3.322-7.066c0-5.068-4.107-9.177-9.176-9.177h-0.795
+        v-117.28c0-43.174,14.942-54.283,30.762-66.043c14.793-10.997,31.559-23.461,31.559-60.277C323.202,31.545,291.656,0,252.882,0z
+        M232.77,111.694c0,23.442-19.071,42.514-42.514,42.514c-23.442,0-42.514-19.072-42.514-42.514c0-5.531,1.078-10.957,3.141-16.017
+        h78.747C231.693,100.736,232.77,106.162,232.77,111.694z"></path>
+            </svg>
+        </div>
+        <p class="loader-text">STACKLYMAX FREE DELIVERY..</p>
+    </div>
+
+    <!-- SVG Icons for Slideshow -->
+    <svg class="hidden-svg">
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <title>arrow</title>
+            <polygon points="6.3,12.8 20.9,12.8 20.9,11.2 6.3,11.2 10.2,7.2 9,6 3.1,12 9,18 10.2,16.8 " />
+        </symbol>
+        <symbol id="icon-drop" viewBox="0 0 24 24">
+            <title>drop</title>
+            <path
+                d="M12,21c-3.6,0-6.6-3-6.6-6.6C5.4,11,10.8,4,11.4,3.2C11.6,3.1,11.8,3,12,3s0.4,0.1,0.6,0.3c0.6,0.8,6.1,7.8,6.1,11.2C18.6,18.1,15.6,21,12,21zM12,4.8c-1.8,2.4-5.2,7.4-5.2,9.6c0,2.9,2.3,5.2,5.2,5.2s5.2-2.3,5.2-5.2C17.2,12.2,13.8,7.3,12,4.8z" />
+            <path
+                d="M12,18.2c-0.4,0-0.7-0.3-0.7-0.7s0.3-0.7,0.7-0.7c1.3,0,2.4-1.1,2.4-2.4c0-0.4,0.3-0.7,0.7-0.7c0.4,0,0.7,0.3,0.7,0.7C15.8,16.5,14.1,18.2,12,18.2z" />
+        </symbol>
+        <symbol id="icon-codepen" viewBox="0 0 24 24">
+            <title>CodePen</title>
+            <path
+                d="m24 7.598c-.044-.264-.08-.47-.36-.641-11.449-6.791-11.287-7.297-12.03-6.848-8.677 5.394-11.092 6.597-11.439 7.017-.315.323-.171.818-.171 8.298-.021.851 7.743 5.462 11.519 8.404.333.237.752.199 1.003-.029 11.224-7.956 11.497-7.636 11.478-8.375 0 0-.012-7.927 0-7.826zm-1.5 6.491-3.876-2.359 3.876-2.697zm-5.277-3.212-4.473-2.722v-6.07l9.126 5.555zm-5.223 3.633-3.876-2.697 3.876-2.359 3.876 2.359zm-.75-12.426v6.074c-1.739 1.079-3.209 1.98-4.451 2.734l-4.675-3.252zm-5.857 9.658c-1.874 1.127-3.098 1.843-3.893 2.32v-5.029zm1.33.924 4.527 3.149v5.999l-9.126-6.349zm6.027 9.149v-5.999l4.527-3.149 4.599 2.799z" />
+        </symbol>
+        <symbol id="icon-cart-svg" viewBox="0 0 24 24">
+            <title>cart</title>
+            <path d="M11 21c0 1.105-0.895 2-2 2s-2-0.895-2-2c0-1.105 0.895-2 2-2s2 0.895 2 2z"></path>
+            <path d="M22 21c0 1.105-0.895 2-2 2s-2-0.895-2-2c0-1.105 0.895-2 2-2s2 0.895 2 2z"></path>
+            <path
+                d="M23.8 5.4c-0.2-0.3-0.5-0.4-0.8-0.4h-16.2l-0.8-4.2c-0.1-0.5-0.5-0.8-1-0.8h-4c-0.6 0-1 0.4-1 1s0.4 1 1 1h3.2l0.8 4.2c0 0 0 0.1 0 0.1l1.7 8.3c0.3 1.4 1.5 2.4 2.9 2.4 0 0 0 0 0.1 0h9.7c1.5 0 2.7-1 3-2.4l1.6-8.4c0-0.3 0-0.6-0.2-0.8zM20.4 14.2c-0.1 0.5-0.5 0.8-1 0.8h-9.7c-0.5 0-0.9-0.3-1-0.8l-1.5-7.2h14.6l-1.4 7.2z">
+            </path>
+        </symbol>
+        <symbol id="icon-caret" viewBox="0 0 16 24">
+            <title>caret</title>
+            <path d="M15.45 2.8L12.65 0l-12 12 12 12 2.8-2.8-9.2-9.2z" />
+        </symbol>
+    </svg>
+    <div class="mobile-overlay"></div>
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="sidebar-top">
+                <img src="assets/logo black (1).webp" alt="Logo" class="main-logo">
+                <div class="close-sidebar"><i class="fas fa-times"></i></div>
+            </div>
+            <nav class="side-nav">
+                <ul>
+                    <li class="active"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="service.html"><i class="fas fa-concierge-bell"></i> Service</a></li>
+                    <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="login-link"><i class="fas fa-sign-out-alt"></i> Login</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+                    <div class="welcome-text">
+                        <h1 class="logo">Hi, Stackly ! 👋</h1>
+                        <p class="subtext">Welcome Back</p>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <div class="search-bar">
+                        <a href="404.html" style="text-decoration: none; color: inherit;"><i class="fas fa-search"></i></a>
+                        <input type="text" placeholder="Search product here...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="icon-btn nav-cart-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </div>
+                    <a href="404.html" class="icon-btn"><i class="far fa-bell"></i>
+                    <span class="badge"></span></a>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Stackly&background=4A5D4E&color=fff"
+                            alt="User Profile">
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-grid">
+                    <!-- Banner 1 (Left) -->
+                    <div class="hero-card banner-left">
+                        <div class="banner-content">
+                            <span class="tag">BEST OFFERS</span>
+                            <h2>Tote Bag Collection</h2>
+                            <p>Join and discover the best product according to your passion</p>
+                            <a href="404.html" class="btn btn-primary">See More</a>
+                        </div>
+                    </div>
+                    <!-- Banner 2 (Right) -->
+                    <div class="hero-card banner-right">
+                        <div class="banner-content">
+                            <span class="tag">Flash Sale ✨</span>
+                            <h2 class="massive-text">75% OFF</h2>
+                            <a href="404.html" class="btn btn-primary">Buy Now!</a>
+                        </div>
+                        <div class="banner-image">
+                            <img src="assets/banner_tote.webp" alt="White Tote Bag">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Section -->
+            <section class="product-section">
+                <div class="section-header">
+                    <h3>Popular Collection</h3>
+                    <a href="404.html" class="see-all">See All</a>
+                </div>
+                <div class="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/product_1.webp" alt="Minimalist Canvas Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Minimalist Canvas Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                <span class="price">$45.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="classic-leather-tote"
+                                data-title="Classic Leather Tote" data-price="45" data-img="assets/product_1.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/product_2.webp" alt="Premium Leather Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Premium Leather Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                <span class="price">$120.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="premium-leather-tote"
+                                data-title="Premium Leather Tote" data-price="120" data-img="assets/product_2.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/product_3.webp" alt="Geometric Pattern Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Geometric Pattern Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                <span class="price">$65.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="geometric-pattern-tote"
+                                data-title="Geometric Pattern Tote" data-price="65" data-img="assets/product_3.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/popular_4.webp" alt="Neon Horizon Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Neon Horizon Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                <span class="price">$89.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="neon-horizon-tote" data-title="Neon Horizon Tote"
+                                data-price="89" data-img="assets/popular_4.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 5 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/popular_5.webp" alt="Magenta Velvet Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Magenta Velvet Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                <span class="price">$145.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="magenta-velvet-tote"
+                                data-title="Magenta Velvet Tote" data-price="145" data-img="assets/popular_5.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 6 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="assets/popular_6.webp" alt="Cobalt Electric Tote">
+                            <div class="quick-view">
+                                <a href="404.html" class="btn btn-secondary">Quick View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-title">Cobalt Electric Tote</h4>
+                            <div class="product-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                <span class="price">$110.00</span>
+                            </div>
+                            <button class="btn btn-add-cart" data-id="cobalt-electric-tote"
+                                data-title="Cobalt Electric Tote" data-price="110" data-img="assets/popular_6.webp">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Popular Collection section ends here -->
+
+                <!-- Exclusive Shoe Collection Section -->
+                <section class="featured-slideshow-section">
+                    <div class="section-header" style="margin-top: 4rem;">
+                        <h3>Exclusive Footwear</h3>
+                    </div>
+
+                    <div class="slideshow-container">
+                        <div class="slideshow">
+                            <!-- Slide 1 -->
+                            <div class="slide">
+                                <div class="slide__wrap">
+                                    <div class="slide__img"
+                                        style="background-image: url(https://images.pexels.com/photos/1456735/pexels-photo-1456735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940);">
+                                    </div>
+                                    <div class="slide__title-wrap">
+                                        <h3 class="slide__title">Asics</h3>
+                                        <h4 class="slide__subtitle">#AnimaSanaInCorporeSano.</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slide">
+                                <div class="slide__wrap">
+                                    <div class="slide__img"
+                                        style="background-image: url(assets/photo-1556637640-2c80d3201be8.webp);">
+                                    </div>
+                                    <div class="slide__title-wrap">
+                                        <h3 class="slide__title">Adidas</h3>
+                                        <h4 class="slide__subtitle">#ImpossibleIsNothing</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slide">
+                                <div class="slide__wrap">
+                                    <div class="slide__img"
+                                        style="background-image: url(assets/photo-1612902377756-414b2139d5e2.webp);">
+                                    </div>
+                                    <div class="slide__title-wrap">
+                                        <h3 class="slide__title">Nike</h3>
+                                        <h4 class="slide__subtitle">#JustDoIt</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /slideshow -->
+
+                        <nav class="boxnav">
+                            <button class="boxnav__item boxnav__item--prev">
+                                <svg class="icon-svg icon--caret">
+                                    <use xlink:href="#icon-caret"></use>
+                                </svg>
+                            </button>
+                            <div class="boxnav__item boxnav__item--label">
+                                <span class="boxnav__label boxnav__label--current">1</span>
+                                <span class="boxnav__label boxnav__label--total"></span>
+                            </div>
+                            <button class="boxnav__item boxnav__item--next">
+                                <svg class="icon-svg icon--caret-rot">
+                                    <use xlink:href="#icon-caret"></use>
+                                </svg>
+                            </button>
+                        </nav>
+
+                        <button class="action action--details">+ details</button>
+
+                        <!-- details -->
+                        <div class="details-wrap">
+                            <div class="details">
+                                <div class="details__item details__item-price" data-direction="ltr">
+                                    <div class="details__inner details__inner--price">$65</div>
+                                </div>
+                                <div class="details__item details__item-sizes" data-direction="ttb">
+                                    <div class="details__inner details__inner--sizes">
+                                        <span class="details__size">6</span>
+                                        <span class="details__size">6.5</span>
+                                        <span class="details__size details__size--selected">7</span>
+                                        <span class="details__size">7.5</span>
+                                        <span class="details__size">8</span>
+                                        <span class="details__size">9</span>
+                                        <span class="details__size details__size--disabled">9.5</span>
+                                        <span class="details__size">10</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-img" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <img src="assets/photo-1584539696499-bff0b4768e4e.webp" alt="Shoe" />
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-colors" data-direction="ttb">
+                                    <div class="details__inner details__inner--colors">
+                                        <span class="details__color details__color--BeigeGray">Beige and Gray</span>
+                                        <span class="details__color details__color--red">Red</span>
+                                        <span class="details__color details__color--green">Green</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--addtocart" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <button class="action action--addtocart btn-add-cart" data-id="shoe-asics"
+                                            data-title="Asics Runner" data-price="65"
+                                            data-img="assets/photo-1584539696499-bff0b4768e4e.webp">
+                                            <svg class="icon-svg icon--cart">
+                                                <use xlink:href="#icon-cart-svg"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--close" data-direction="btt">
+                                    <div class="details__inner">
+                                        <button class="action action--close">close</button>
+                                    </div>
+                                </div>
+                            </div><!-- /details -->
+
+                            <div class="details">
+                                <div class="details__item details__item-price" data-direction="ltr">
+                                    <div class="details__inner details__inner--price">$30</div>
+                                </div>
+                                <div class="details__item details__item-sizes" data-direction="ttb">
+                                    <div class="details__inner details__inner--sizes">
+                                        <span class="details__size">6</span>
+                                        <span class="details__size details__size--disabled">6.5</span>
+                                        <span class="details__size">7</span>
+                                        <span class="details__size">7.5</span>
+                                        <span class="details__size details__size--selected">8</span>
+                                        <span class="details__size">9</span>
+                                        <span class="details__size details__size--disabled">9.5</span>
+                                        <span class="details__size details__size--disabled">10</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-img" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <img src="assets/photo-1597000610458-c910e915835f.webp" alt="Shoe" />
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-colors" data-direction="ttb">
+                                    <div class="details__inner details__inner--colors">
+                                        <span class="details__color details__color--WhiteBlack">White and Black</span>
+                                        <span class="details__color details__color--BlueBlack">Blue and Black</span>
+                                        <span class="details__color details__color--PinkBlack">Pink and Black</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--addtocart" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <button class="action action--addtocart btn-add-cart" data-id="shoe-adidas"
+                                            data-title="Adidas Classic" data-price="30"
+                                            data-img="assets/photo-1597000610458-c910e915835f.webp">
+                                            <svg class="icon-svg icon--cart">
+                                                <use xlink:href="#icon-cart-svg"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--close" data-direction="btt">
+                                    <div class="details__inner">
+                                        <button class="action action--close">close</button>
+                                    </div>
+                                </div>
+                            </div><!-- /details -->
+
+                            <div class="details">
+                                <div class="details__item details__item-price" data-direction="ltr">
+                                    <div class="details__inner details__inner--price">$45</div>
+                                </div>
+                                <div class="details__item details__item-sizes" data-direction="ttb">
+                                    <div class="details__inner details__inner--sizes">
+                                        <span class="details__size">6</span>
+                                        <span class="details__size details__size--disabled">6.5</span>
+                                        <span class="details__size">7</span>
+                                        <span class="details__size details__size--disabled">7.5</span>
+                                        <span class="details__size">8</span>
+                                        <span class="details__size details__size--selected">9</span>
+                                        <span class="details__size details__size--disabled">9.5</span>
+                                        <span class="details__size">10</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-img" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <img src="assets/photo-1611510338559-2f463335092c.webp" alt="Shoe" />
+                                    </div>
+                                </div>
+                                <div class="details__item details__item-colors" data-direction="ttb">
+                                    <div class="details__inner details__inner--colors">
+                                        <span class="details__color details__color--WhiteRedBlue">White with Red and
+                                            Blue trim</span>
+                                        <span class="details__color details__color--WhiteGreenBlack">White with Green
+                                            and Black trim</span>
+                                        <span class="details__color details__color--sky">Sky</span>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--addtocart" data-direction="rtl">
+                                    <div class="details__inner">
+                                        <button class="action action--addtocart btn-add-cart" data-id="shoe-nike"
+                                            data-title="Nike Air" data-price="45"
+                                            data-img="assets/photo-1611510338559-2f463335092c.webp">
+                                            <svg class="icon-svg icon--cart">
+                                                <use xlink:href="#icon-cart-svg"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="details__item details__item--close" data-direction="btt">
+                                    <div class="details__inner">
+                                        <button class="action action--close">close</button>
+                                    </div>
+                                </div>
+                            </div><!-- /details -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Limited Offer Section -->
+                <section class="offer-section">
+                    <div class="offer-container">
+                        <div class="offer-data">
+                            <span class="offer-badge">Limited Time</span>
+                            <h3 class="offer-title">50% OFF</h3>
+                            <p class="offer-description">On Selected Adidas Originals. Experience ultimate comfort and
+                                style.</p>
+                            <button class="btn btn-add-cart" data-id="adidas-offer-special"
+                                data-title="Adidas Special Edition" data-price="75"
+                                data-img="assets/pexels-goumbik-292999.webp">Shop Now</button>
+                        </div>
+                        <div class="offer-img-box">
+                            <img src="assets/pair-brown-leather-boots.webp" alt="Offer Shoe" class="offer-img">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chloe Collection Banner Section -->
+                <section class="chloe-section">
+                    <div class="chloe-slider">
+                        <!-- Slide 1 -->
+                        <div class="chloe-slide active">
+                            <div class="chloe-container">
+                                <div class="chloe-side chloe-left">
+                                    <img src="assets/chloe-girl.webp" alt="Fashion Girl" class="chloe-img">
+                                </div>
+                                <div class="chloe-center">
+                                    <span class="chloe-subtitle">THE CHLOE COLLECTION</span>
+                                    <h2 class="chloe-title">The Project Jacket</h2>
+                                    <a href="shop.html" class="chloe-shop-now">SHOP NOW</a>
+                                </div>
+                                <div class="chloe-side chloe-right">
+                                    <img src="assets/chloe-bag.webp" alt="Fashion Accessories" class="chloe-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="chloe-slide">
+                            <div class="chloe-container">
+                                <div class="chloe-side chloe-left">
+                                    <img src="assets/chloe-girl-2.webp" alt="Summer Vibes" class="chloe-img">
+                                </div>
+                                <div class="chloe-center">
+                                    <span class="chloe-subtitle">SUMMER VIBES</span>
+                                    <h2 class="chloe-title">Retro Sunglasses</h2>
+                                    <a href="shop.html" class="chloe-shop-now">EXPLORE MORE</a>
+                                </div>
+                                <div class="chloe-side chloe-right">
+                                    <img src="assets/chloe-bag-2.webp" alt="Luxury Watch" class="chloe-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="chloe-slide">
+                            <div class="chloe-container">
+                                <div class="chloe-side chloe-left">
+                                    <img src="assets/chloe-girl-3.webp" alt="Urban Elegance" class="chloe-img">
+                                </div>
+                                <div class="chloe-center">
+                                    <span class="chloe-subtitle">URBAN ELEGANCE</span>
+                                    <h2 class="chloe-title">Signature Tote</h2>
+                                    <a href="404.html" class="chloe-shop-now">VIEW ALL</a>
+                                </div>
+                                <div class="chloe-side chloe-right">
+                                    <img src="assets/chloe-bag-3.webp" alt="Premium Shoes" class="chloe-img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chloe-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+
+                    <!-- Category Tabs Below Banner -->
+                    <div class="category-tabs">
+                        <a href="404.html" class="tab-link active">HOT TREND</a>
+                        <a href="404.html" class="tab-link">BEST SELLER</a>
+                        <a href="404.html" class="tab-link">FEATURE</a>
+                    </div>
+                </section>
+
+                <!-- New Arrivals Gallery Section -->
+                <section class="new-arrivals-section">
+                    <div class="section-header">
+                        <h3>New Fresh Picks</h3>
+                    </div>
+                    <div class="new-container">
+                        <div class="new-featured">
+                            <img src="assets/pexels-lilartsy-2787249.webp" alt="Mens" class="new-featured-img">
+                            <div class="new-featured-data">
+                                <h3 class="new-title">Mens Urban Collection</h3>
+                                <span class="new-price">From $79.99</span>
+                                <button class="btn btn-add-cart" data-id="urban-mens-blue" data-title="Urban Mens Blue"
+                                    data-price="79" data-img="assets/pexels-lilartsy-2787249.webp">Explore
+                                    Collection</button>
+                            </div>
+                        </div>
+
+                        <div class="new-grid">
+                            <div class="new-card">
+                                <div class="new-img-container">
+                                    <img src="assets/one-black-sneaker-shoe-isolated-white.webp" alt="Sneaker"
+                                        class="new-img">
+                                    <div class="new-overlay">
+                                        <button class="btn btn-add-cart" data-id="nike-zoom-2k"
+                                            data-title="Nike Zoom 2K" data-price="110"
+                                            data-img="assets/one-black-sneaker-shoe-isolated-white.webp">Add to
+                                            Cart</button>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <h4 class="product-title">Nike Zoom 2K</h4>
+                                    <div class="product-meta">
+                                        <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                                        <div class="price">$110</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new-card">
+                                <div class="new-img-container">
+                                    <img src="assets/shoe_asics.webp" alt="Sneaker" class="new-img">
+                                    <div class="new-overlay">
+                                        <button class="btn btn-add-cart" data-id="adidas-superstar-clean"
+                                            data-title="Adidas Superstar" data-price="95"
+                                            data-img="assets/shoe_asics.webp">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <h4 class="product-title">Adidas Superstar</h4>
+                                    <div class="product-meta">
+                                        <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                                        <div class="price">$95</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new-card">
+                                <div class="new-img-container">
+                                    <img src="assets/pexels-arturoaez225-13525839.webp" alt="Sneaker" class="new-img">
+                                    <div class="new-overlay">
+                                        <button class="btn btn-add-cart" data-id="nike-air-max-pink"
+                                            data-title="Air Max Pink" data-price="130"
+                                            data-img="assets/pexels-arturoaez225-13525839.webp">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <h4 class="product-title">Air Max Pink</h4>
+                                    <div class="product-meta">
+                                        <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                                        <div class="price">$130</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Womens Sneakers Collection -->
+                <section class="womens-sneakers-section">
+                    <div class="section-header">
+                        <h3>Womens Essentials</h3>
+                        <a href="404.html" class="see-all">See all</a>
+                    </div>
+                    <div class="womens-grid">
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <img src="assets/pexels-craytive-1456733.webp" alt="Nike Free TR">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike Free TR Blue</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                                    <div class="price">$129.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-free-tr-blue"
+                                    data-title="Nike Free TR Blue" data-price="129"
+                                    data-img="assets/pexels-craytive-1456733.webp">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <img src="assets/pexels-heyitsjamaal-6698232.webp" alt="Nike Free TR">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike Free TR Cream</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                                    <div class="price">$129.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-free-tr-cream"
+                                    data-title="Nike Free TR Cream" data-price="129"
+                                    data-img="assets/pexels-heyitsjamaal-6698232.webp">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <img src="assets/pexels-hipkicks-24037520-6776564.webp" alt="Nike GS Pink">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike GS Pink</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                                    <div class="price">$129.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-gs-pink" data-title="Nike GS Pink"
+                                    data-price="129" data-img="assets/pexels-hipkicks-24037520-6776564.webp">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <img src="assets/pexels-jonathan-pagaoa-46448199-7501135.webp" alt="Nike Get 5">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike Get 5</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.6</div>
+                                    <div class="price">$129.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-get-5" data-title="Nike Get 5"
+                                    data-price="129" data-img="assets/pexels-jonathan-pagaoa-46448199-7501135.webp">Add
+                                    to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Premium Selections Section -->
+                <section class="premium-selections-section">
+                    <div class="section-header">
+                        <h3>Premium Selections</h3>
+                        <a href="404.html" class="see-all">See all</a>
+                    </div>
+                    <div class="womens-grid"> <!-- Reusing grid for consistency -->
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <div class="badge-sale">Sale</div>
+                                <img src="assets/pexels-victor-filemon-lopez-sanchez-3289921-6188771.webp"
+                                    alt="Nike Free RN">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike Free RN Pro</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                                    <div class="price">$149.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-free-rn-pro"
+                                    data-title="Nike Free RN Pro" data-price="149"
+                                    data-img="assets/pexels-victor-filemon-lopez-sanchez-3289921-6188771.webp">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <div class="badge-sale">Sale</div>
+                                <img src="assets/photo-1584539696499-bff0b4768e4e.webp" alt="Nike Free RN">
+                                <div class="quick-view">
+                                    <a href="404.html" class="btn btn-secondary">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h4 class="product-title">Nike Free RN Stealth</h4>
+                                <div class="product-meta">
+                                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                                    <div class="price">$149.99</div>
+                                </div>
+                                <button class="btn btn-add-cart" data-id="nike-free-rn-stealth"
+                                    data-title="Nike Free RN Stealth" data-price="149"
+                                    data-img="assets/photo-1584539696499-bff0b4768e4e.webp">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Brand Highlight Banner -->
+                <section class="brand-highlight-section">
+                    <div class="highlight-card">
+                        <div class="highlight-data">
+                            <h3 class="highlight-name">Adidas Originals</h3>
+                            <p class="highlight-description">The New 2025 Collection is here. Explore the future of
+                                footwear.</p>
+                            <button class="btn btn-add-cart" data-id="adidas-collection-2025"
+                                data-title="Adidas 2025 Bundle" data-price="199"
+                                data-img="assets/one-black-sneaker-shoe-isolated-white.webp">Buy Now</button>
+                        </div>
+                        <div class="highlight-img-box">
+                            <img src="assets/male-foot-with-brown-leather-shoes-jeans.webp" alt="Adidas 2025"
+                                class="highlight-img">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sunglasses Collection Section -->
+                <section class="sunglasses-section">
+                    <div class="section-header">
+                        <h3>Prism Vision: The 2025 Series</h3>
+                        <p>Modern silhouettes. Vibrant expressions.</p>
+                    </div>
+
+                    <div class="sunglasses-grid">
+                        <!-- Card 1: Aviator -->
+                        <div class="sunglass-card bg-orange">
+                            <div class="sunglass-img-box">
+                                <img src="assets/sunglass-1.webp" alt="Aviator Gold" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>Aura Aviator</h4>
+                                <span class="sunglass-price">$145.00</span>
+                                <button class="btn btn-add-cart" data-id="aura-aviator" data-title="Aura Aviator Gold"
+                                    data-price="145" data-img="assets/sunglass-1.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Cat-eye -->
+                        <div class="sunglass-card bg-teal">
+                            <div class="sunglass-img-box">
+                                <img src="assets/sunglass-2.webp" alt="Cat Eye" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>Azure Cat-Eye</h4>
+                                <span class="sunglass-price">$120.00</span>
+                                <button class="btn btn-add-cart" data-id="azure-cateye" data-title="Azure Cat-Eye"
+                                    data-price="120" data-img="assets/sunglass-2.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Round -->
+                        <div class="sunglass-card bg-yellow">
+                            <div class="sunglass-img-box">
+                                <img src="assets/sunglass-3.webp" alt="Round Vintage" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>Solar Round</h4>
+                                <span class="sunglass-price">$110.00</span>
+                                <button class="btn btn-add-cart" data-id="solar-round" data-title="Solar Round Silver"
+                                    data-price="110" data-img="assets/sunglass-3.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Square -->
+                        <div class="sunglass-card bg-blue">
+                            <div class="sunglass-img-box">
+                                <img src="assets/sunglass-4.webp" alt="Square Oversized" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>Cobalt Square</h4>
+                                <span class="sunglass-price">$165.00</span>
+                                <button class="btn btn-add-cart" data-id="cobalt-square" data-title="Cobalt Square"
+                                    data-price="165" data-img="assets/sunglass-4.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Lifestyle (Girl) -->
+                        <div class="sunglass-card bg-pink lifestyle-card">
+                            <div class="sunglass-img-box">
+                                <img src="assets/chloe-girl.webp" alt="Lifestyle" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>The Chloe Look</h4>
+                                <span class="sunglass-tag">Curated Collection</span>
+                                <a href="404.html" class="see-more">View Lookbook</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Essentials (Bag) -->
+                        <div class="sunglass-card bg-grey accessory-card">
+                            <div class="sunglass-img-box">
+                                <img src="assets/chloe-bag.webp" alt="Essentials" class="sunglass-img">
+                            </div>
+                            <div class="sunglass-info">
+                                <h4>Summer Essentials</h4>
+                                <span class="sunglass-tag">Handpicked for you</span>
+                                <a href="404.html" class="see-more">Shop Accessories</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Brand Story Section -->
+                <section class="brand-story-section">
+                    <div class="brand-story-container">
+                        <div class="brand-story-content">
+                            <span class="brand-tag">SINCE 2025</span>
+                            <h2 class="brand-title">Crafting the Future of Urban Elegance</h2>
+                            <p class="brand-description">At StacklyMax, we believe every step should be a statement. Our
+                                collections are meticulously designed for the modern explorer—blending architectural
+                                precision with the raw energy of the street.</p>
+                            <a href="404.html" class="btn btn-secondary">Our Philosophy</a>
+                        </div>
+                        <div class="brand-story-visual">
+                            <div class="visual-main-wrap">
+                                <img src="assets/brand-main.webp" alt="Brand Craft"
+                                    class="visual-main-img parallax-visual">
+                            </div>
+                            <div class="visual-float-wrap">
+                                <img src="assets/chloe-bag.webp" alt="Craft Detail"
+                                    class="visual-float-img parallax-float">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Aura Bloom Women's Collection (Mosaic) -->
+                <section class="aura-bloom-section">
+                    <div class="section-header">
+                        <h3>Aura Bloom: The Editorial Edit</h3>
+                        <p>Soft textures. Powerful silhouettes.</p>
+                    </div>
+
+                    <div class="aura-mosaic">
+                        <!-- Item 1: Large Featured -->
+                        <div class="aura-item aura-large gradient-peach">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-1.webp" alt="Floral Silk Dress" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <span class="aura-tag">FEATURED</span>
+                                <h4>Silk Bloom Dress</h4>
+                                <span class="aura-price">$245.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-silk-dress"
+                                    data-title="Silk Bloom Midi Dress" data-price="245"
+                                    data-img="assets/aura-1.webp">Add To
+                                    Bag</button>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Vertical Small -->
+                        <div class="aura-item aura-tall gradient-lavender">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-3.webp" alt="Linen Blazer" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <h4>Linen Azure Blazer</h4>
+                                <span class="aura-price">$185.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-linen-blazer"
+                                    data-title="Linen Azure Blazer" data-price="185" data-img="assets/aura-3.webp">Add
+                                    to
+                                    Bag</button>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: Square Detail -->
+                        <div class="aura-item aura-square gradient-rose">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-2.webp" alt="Woven Bag" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <h4>Woven Aura Bag</h4>
+                                <span class="aura-price">$120.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-woven-bag"
+                                    data-title="Woven Aura Handbag" data-price="120" data-img="assets/aura-2.webp">Add
+                                    to
+                                    Bag</button>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: Wide Detail -->
+                        <div class="aura-item aura-wide gradient-mint">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-5.webp" alt="Summer Hat" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <span class="aura-tag">SUMMER ESSENTIAL</span>
+                                <h4>Riviera Straw Hat</h4>
+                                <span class="aura-price">$75.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-straw-hat"
+                                    data-title="Riviera Designer Straw Hat" data-price="75"
+                                    data-img="assets/aura-5.webp">Add
+                                    to Bag</button>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: Small Accessory -->
+                        <div class="aura-item aura-square gradient-gold">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-4.webp" alt="Gold Jewelry" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <h4>Gilded Bloom Studs</h4>
+                                <span class="aura-price">$95.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-gold-studs"
+                                    data-title="Gilded Bloom Stud Earrings" data-price="95"
+                                    data-img="assets/aura-4.webp">Add
+                                    to Bag</button>
+                            </div>
+                        </div>
+
+                        <!-- Item 6: Small Lifestyle -->
+                        <div class="aura-item aura-square gradient-sunset">
+                            <div class="aura-img-box">
+                                <img src="assets/aura-6.webp" alt="Chiffon Skirt" class="aura-img">
+                            </div>
+                            <div class="aura-details">
+                                <h4>Pleated Aura Skirt</h4>
+                                <span class="aura-price">$140.00</span>
+                                <button class="btn btn-add-cart aura-btn" data-id="aura-pleated-skirt"
+                                    data-title="Pleated Aura Chiffon Skirt" data-price="140"
+                                    data-img="assets/aura-6.webp">Add
+                                    to Bag</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Men's Wear Collection Section -->
+                <section class="mens-wear-section">
+                    <div class="section-header">
+                        <h3>Urban Zenith: The Men's Series '25</h3>
+                        <p>Architectural lines. Unrivaled confidence.</p>
+                    </div>
+
+                    <div class="mens-grid-v2">
+                        <!-- Card 1 -->
+                        <div class="mens-card-v2 bg-navy">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-1.webp" alt="Signature Overcoat" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Prime Overcoat</h4>
+                                <span class="price">$299.00</span>
+                                <button class="btn btn-add-cart" data-id="prime-overcoat"
+                                    data-title="Prime Navy Overcoat" data-price="299" data-img="assets/mens-1.webp">Add
+                                    To
+                                    Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="mens-card-v2 bg-teal-light">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-2.webp" alt="Street Hoodie" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Urban Hoodie</h4>
+                                <span class="price">$145.00</span>
+                                <button class="btn btn-add-cart" data-id="urban-hoodie" data-title="Urban Teal Hoodie"
+                                    data-price="145" data-img="assets/mens-2.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="mens-card-v2 bg-yellow">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-3.webp" alt="Refined Suit" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Refined Blazer</h4>
+                                <span class="price">$189.00</span>
+                                <button class="btn btn-add-cart" data-id="refined-blazer"
+                                    data-title="Refined Suit Blazer" data-price="189" data-img="assets/mens-3.webp">Add
+                                    To
+                                    Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="mens-card-v2 bg-cobalt">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-4.webp" alt="Casual Jacket" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Indigo Bomber</h4>
+                                <span class="price">$165.00</span>
+                                <button class="btn btn-add-cart" data-id="indigo-bomber"
+                                    data-title="Indigo Casual Bomber" data-price="165" data-img="assets/mens-4.webp">Add
+                                    To
+                                    Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="mens-card-v2 bg-pink">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-5.webp" alt="Leather Boots" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Desert Boots</h4>
+                                <span class="price">$210.00</span>
+                                <button class="btn btn-add-cart" data-id="desert-boots" data-title="Tan Leather Boots"
+                                    data-price="210" data-img="assets/mens-5.webp">Add To Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="mens-card-v2 bg-grey">
+                            <div class="mens-img-box">
+                                <img src="assets/mens-6.webp" alt="Urban Backpack" class="mens-img-v2">
+                            </div>
+                            <div class="mens-info">
+                                <h4>Stealth Pack</h4>
+                                <span class="price">$120.00</span>
+                                <button class="btn btn-add-cart" data-id="stealth-pack"
+                                    data-title="Stealth Urban Backpack" data-price="120"
+                                    data-img="assets/mens-6.webp">Add To
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Social Vibe Section (#StacklyStyle) -->
+                <section class="social-vibe-section">
+                    <div class="section-header">
+                        <h3>Social Inspiration</h3>
+                        <p>Join our community using #StacklyStyle for a chance to be featured.</p>
+                    </div>
+
+                    <div class="social-grid">
+                        <div class="social-item">
+                            <img src="assets/chloe-girl.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>2.4k Likes</span>
+                            </div>
+                        </div>
+                        <div class="social-item">
+                            <img src="assets/sunglass-1.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>1.8k Likes</span>
+                            </div>
+                        </div>
+                        <div class="social-item">
+                            <img src="assets/chloe-girl-2.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>3.1k Likes</span>
+                            </div>
+                        </div>
+                        <div class="social-item">
+                            <img src="assets/chloe-bag-2.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>1.5k Likes</span>
+                            </div>
+                        </div>
+                        <div class="social-item">
+                            <img src="assets/chloe-girl-3.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>2.7k Likes</span>
+                            </div>
+                        </div>
+                        <div class="social-item">
+                            <img src="assets/chloe-bag-3.webp" alt="Social Style" class="social-img">
+                            <div class="social-overlay">
+                                <i class="fab fa-instagram"></i>
+                                <span>1.9k Likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Newsletter Section -->
+                <section class="newsletter-section">
+                    <div class="newsletter-container">
+                        <div class="newsletter-content">
+                            <span class="news-tag">JOIN THE INNER CIRCLE</span>
+                            <h3>Stay in the Loop</h3>
+                            <p>Be the first to know about new collections, exclusive drops, and urban style guides.</p>
+                            <form class="newsletter-form" id="newsletter-form-shop" novalidate>
+                                <input type="email" placeholder="Enter your email address" required>
+                                <button type="submit" class="btn btn-primary">Subscribe Now <i
+                                        class="fas fa-arrow-right"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <div class="footer-container">
+                        <div class="footer-grid">
+                            <!-- Brand & Social -->
+                            <div class="footer-column brand-col">
+                                <img src="assets/logo black (1).webp" alt="StacklyMax Logo" class="footer-logo">
+                                <p>Empowering urban explorers through high-fashion minimalism and premium sustainable
+                                    design.</p>
+                                <div class="social-links">
+                                    <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="404.html"><i class="fab fa-twitter"></i></a>
+                                    <a href="404.html"><i class="fab fa-instagram"></i></a>
+                                    <a href="404.html"><i class="fab fa-pinterest"></i></a>
+                                </div>
+                            </div>
+
+                            <!-- Quicklinks -->
+                            <div class="footer-column links-col">
+                                <h4>Quicklinks</h4>
+                                <ul>
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="shop.html">Shop</a></li>
+                                    <li><a href="service.html">Service</a></li>
+                                    <li><a href="blog.html">Blog</a></li>
+                                    <li><a href="login.html">Login</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Support -->
+                            <div class="footer-column links-col">
+                                <h4>Support</h4>
+                                <ul>
+                                    <li><a href="404.html">Order Status</a></li>
+                                    <li><a href="404.html">Shipping Policy</a></li>
+                                    <li><a href="404.html">Returns & Exchanges</a></li>
+                                    <li><a href="404.html">Privacy Policy</a></li>
+                                    <li><a href="404.html">Terms of Use</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Locations -->
+                            <div class="footer-column address-col">
+                                <h4>Experience Us</h4>
+                                <p>Aiswarya Complex<br>Coimbatore,tamilnadu<br>USA</p>
+                                <p class="contact-email">hello@stacklymax.com</p>
+                            </div>
+                        </div>
+
+                        <div class="footer-bottom">
+                            <p>&copy; 2026 Stackly. All rights reserved.</p>
+                            <div class="payment-methods">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fab fa-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+        </main>
+
+        <!-- Sidebar (25%) -->
+        <aside class="cart-sidebar hidden">
+            <div class="sidebar-header">
+                <div class="back-btn"><i class="fas fa-chevron-left"></i></div>
+                <h2>My Cart</h2>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <a href="404.html" class="btn btn-checkout" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Checkout</a>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

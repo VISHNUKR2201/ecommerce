@@ -1,0 +1,570 @@
+/* service.css - Premium Light Experience for Stackly */
+
+:root {
+    --vibrant-cyan: #70fff1;
+    --soft-white: #f9f9f9;
+    --pure-white: #ffffff;
+    --dark-text: #0a0a0a;
+    --muted-text: #666666;
+    --accent-gray: #f0f0f0;
+    --shadow-soft: 0 30px 60px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--dark-text);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* 1. Refined Service Hero */
+.service-hero {
+    position: relative;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.hero-bg-accent {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 60%;
+    height: 120%;
+    background: radial-gradient(circle at 60% 40%, rgba(112, 255, 241, 0.15), transparent 70%);
+    z-index: 1;
+    filter: blur(80px);
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    z-index: 2;
+    gap: 4rem;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content .tag {
+    display: inline-block;
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #999;
+    margin-bottom: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2rem;
+    color: var(--dark-text);
+}
+
+.hero-content h1 span {
+    background: linear-gradient(135deg, var(--vibrant-cyan), #4facfe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--muted-text);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.hero-visual {
+    flex: 1.2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-overlay-glow {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(112, 255, 241, 0.2), transparent 70%);
+    z-index: -1;
+    animation: pulseGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.1); opacity: 0.8; }
+}
+
+.hero-main-img {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.15));
+    transform: rotate(-5deg);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visual:hover .hero-main-img {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.btn-group {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* Custom button styles for premium feel */
+.btn {
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #333;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.btn-outline:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+/* 2. Services Grid (Floating Cards) */
+.services-grid-section {
+    padding: 10rem 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+}
+
+.service-card {
+    background: var(--pure-white);
+    padding: 5rem 3rem;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.service-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+}
+
+.service-card i {
+    font-size: 3rem;
+    margin-bottom: 2.5rem;
+    color: var(--dark-text);
+}
+
+.service-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    color: var(--muted-text);
+    line-height: 1.6;
+}
+
+/* 3. Visual Mosaic */
+.service-mosaic {
+    padding: 5rem 2%;
+}
+
+.mosaic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 350px);
+    gap: 1.5rem;
+}
+
+.mosaic-item {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.mosaic-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.mosaic-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.mosaic-item.wide {
+    grid-column: span 2;
+}
+
+.mosaic-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.mosaic-overlay span {
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+}
+
+.mosaic-item:hover img {
+    transform: scale(1.1);
+}
+
+.mosaic-item:hover .mosaic-overlay {
+    opacity: 1;
+}
+
+/* 4. Workflow Section */
+.workflow-section {
+    padding: 10rem 0;
+    background: var(--accent-gray);
+}
+
+.section-label {
+    display: block;
+    font-weight: 800;
+    letter-spacing: 4px;
+    font-size: 0.75rem;
+    color: #999;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-header h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+}
+
+.workflow-step {
+    padding: 3rem;
+    background: var(--pure-white);
+    border-radius: 40px;
+    position: relative;
+}
+
+.step-num {
+    display: block;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #eee;
+    margin-bottom: 1.5rem;
+}
+
+.workflow-step h4 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.workflow-step p {
+    color: var(--muted-text);
+    line-height: 1.6;
+}
+
+/* 5. Showcase Section */
+.showcase-section {
+    padding: 8rem 5%;
+}
+
+.showcase-container {
+    background: var(--pure-white);
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.showcase-text {
+    flex: 1;
+    padding: 6rem;
+}
+
+.showcase-text h3 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.showcase-image {
+    flex: 1.2;
+    height: 700px;
+}
+
+.showcase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 6. Support Hub */
+.support-hub {
+    padding: 10rem 0;
+}
+
+.support-card {
+    background: #000;
+    border-radius: 60px;
+    display: flex;
+    overflow: hidden;
+    color: #fff;
+    align-items: center;
+}
+
+.support-content {
+    flex: 1.5;
+    padding: 6rem;
+}
+
+.support-content h3 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.support-content p {
+    font-size: 1.25rem;
+    opacity: 0.7;
+    margin-bottom: 3rem;
+}
+
+.support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.support-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.support-item i {
+    font-size: 1.5rem;
+    color: var(--vibrant-cyan);
+}
+
+.support-profile {
+    flex: 1;
+    align-self: flex-end;
+}
+
+.support-profile img {
+    width: 100%;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+        padding-top: 5rem;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-content p {
+        margin: 0 auto 3rem;
+    }
+
+    .btn-group {
+        justify-content: center;
+    }
+
+    .workflow-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .support-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-container {
+        flex-direction: column;
+    }
+
+    .showcase-text {
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .showcase-image {
+        height: 400px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .service-hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 6rem 0 3rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .logo { font-size: 1.4rem !important; }
+
+    .hero-content .tag {
+        margin-bottom: 1rem;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .hero-main-img {
+        max-width: 100%;
+        transform: rotate(0);
+    }
+
+    .services-grid-section,
+    .workflow-section,
+    .support-hub {
+        padding: 4rem 0;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .section-header h2 {
+        font-size: 2.2rem;
+        margin-bottom: 3rem;
+    }
+
+    .mosaic-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .mosaic-item.large,
+    .mosaic-item.wide {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 300px;
+    }
+
+    .showcase-text h3 {
+        font-size: 2.5rem;
+        text-align: center;
+    }
+
+    .showcase-text {
+        text-align: center;
+        padding: 3rem 1.5rem;
+    }
+
+    .support-content h3 {
+        font-size: 2.2rem;
+    }
+
+    .showcase-image {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+}
